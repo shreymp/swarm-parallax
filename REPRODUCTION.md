@@ -28,7 +28,10 @@ These were fixed before comparing any detection number with the paper. They live
 2. **Satellite count with Galileo.** The paper says "up to 17 satellites" with GPS+Galileo. From the same IGS file, after health filtering, we see 11–20 above 15° over the day (median 15). GPS alone matches the paper exactly: 6–10.
 3. **Effective false-alarm rate.** The paper's empirical FRR (0.0006–0.0013 over 20,000 windows) is below its nominal 2⁻⁹. Ours is at nominal. Our joint and pseudorange-only scores correlate at 0.58–0.82 under H0, yet their tail exceedances barely overlap, so each branch alarms at about FRR/2 and the OR at about FRR. A combined FRR near 0.001 would follow if the paper's two branches were nearly identical, or if its implementation were conservative. The text doesn't let us tell which. Either way, an effective FRR of 0.0006–0.001 would account for part of our 0–0.16 higher Monte Carlo P_D in the mid-range (see M4).
 4. **Long turning windows depend on the H1 reference.** With a fixed reference point, the linearized basis loses evidence over 60 s turns. Referencing it to the planned swarm-centre trajectory recovers the paper's 60 s numbers (see M3, Table 3). The paper doesn't say which it used.
-5. **Joint basis in straight flight.** The paper's joint test lost evidence in straight flight with precise Doppler (20.8 against 25.2). Ours doesn't (24.9 against 24.9). This is a parametrization difference, and the combined test covers both cases.
+5. **Joint basis in straight flight.** The paper's joint test lost evidence in straight flight with precise Doppler (20.8 against 25.2). Ours doesn't (24.9 against 24.9). This is a parametrization difference, and the combined test covers both cases. It shows again in the slow-takeover table (M6).
+6. **The adaptive attacker's "fixed d".** With d measured from R, as the text reads, a ±200 m reference offset lets transmitters sit up to about 5.35 km from the swarm. That makes λ look 5–7% lower for 16 drones in straight flight when nothing about the attack has improved. We hold transmitters at 5 km from the swarm centre instead (M6).
+7. **The adaptive search lands elsewhere.** For 16 drones in straight flight we agree: GNSS-WASP's placement can't be improved, and for us that holds as the global minimum of the linearized problem. Turning with precise Doppler, our search finds 3–8% more reduction than the paper's. For 4 drones it finds less than the paper's (joint 0.79–0.99 against 0.58–0.87). None of this changes detection: Monte Carlo P_D at 5 km moves by at most 0.014.
+8. **Takeover delays.** Ours run 1 s shorter than the paper's in the cases with a short, sharp alarm. That fits a one-epoch difference in how the delay is counted, and the text doesn't settle it.
 
 ## 3. Results against the paper
 
@@ -195,3 +198,89 @@ Evasion distance d* in km (analytic, combined test, 10 s, straight flight unless
 | Window 10 / 30 / 60 s | 3.9/5.2, 6.0/8.9, 8.0/12.5 | 6.7/6.7, 11.4/11.4, 16.0/16.0 |
 
 These confirm the paper's design rules. d* scales as the swarm width squared (45 → 300 m multiplies it by 43–44, against (300/45)² = 44). Drone count and window length help only as their square root. Turning with precise Doppler is the strongest lever. Adding Galileo multiplies d* by 1.3–1.7 in straight flight.
+
+### M6: the attacker strikes back, and the other threats
+
+#### Adaptive placement (`experiments/m6_adaptive.py`, `src/swarm_parallax/adaptive.py`, `results/m6_adaptive.json`)
+
+The attacker knows the detector. At d = 5 km it chooses every transmitter's direction (±0.2 rad from the GNSS-WASP direction), a constant extra velocity (±20 m/s) and the offset of R (±200 m per axis). The spoof stays exact at R, so the capture is unchanged.
+
+Pre-registered before comparing with the paper:
+- **Objective:** λ/λ_req + λc/λ_req,c, both tests normalized by what each needs for P_D = 0.5. The paper says "minimize both noncentralities". Its own 4-drone turn row has a pseudorange ratio above 1, so it didn't minimize the two separately either.
+- **Search:** bounded nonlinear least squares (trust-region reflective) with a finite-difference Jacobian. Steps are 1e-4 rad, 0.01 m/s and 0.1 m; changing them tenfold moves the Jacobian by 4e-5. It starts from the GNSS-WASP placement and from four random points in the box.
+- **Linearity check:** the box minimum of the model linearized at GNSS-WASP. That is a convex bounded least-squares problem, so its solution is the global minimum of the linear model.
+
+**"Fixed d" needs pinning down.** Read literally, d is measured from R. A 200 m reference offset then lets the search put the transmitters 5.2–5.35 km from the swarm. That alone "reduces" λ by 5–7% for 16 drones in straight flight (λ ratio 0.931 / 0.947), but it is just a larger d. Our primary runs therefore hold every transmitter at 5 km from the swarm centre (`range_from_centre=True`). The literal runs are kept in the JSON.
+
+λ after optimization relative to GNSS-WASP, joint / pseudorange-only, 5 km, GPS 8 satellites:
+
+| Swarm | Condition | Ours, 03:00 | Ours, 15:00 | Paper, 03:00 | Paper, 15:00 | d* factor (ours) |
+|---|---|---|---|---|---|---|
+| 16 drones | straight, σv 0.05 | 1.000 / 1.000 | 0.999 / 0.999 | 0.993 / 0.992 | 0.986 / 0.982 | 1.00 / 1.00 |
+| 16 drones | turn 5°/s, σv 0.005 | 0.923 / 1.191 | 0.967 / 1.329 | 0.992 / 1.002 | 0.998 / 1.000 | 0.96 / 0.98 |
+| 4 drones (90 m) | straight, σv 0.05 | 0.794 / 0.794 | 0.990 / 0.990 | 0.739 / 0.739 | 0.872 / 0.872 | 0.89 / 1.00 |
+| 4 drones (90 m) | turn 5°/s, σv 0.005 | 0.894 / 1.397 | 0.951 / 1.625 | 0.581 / 0.835 | 0.793 / 1.013 | 0.95 / 0.98 |
+
+**What the table shows**
+- **Every start ends in the same place.** In all eight cells, the four random starts (each beginning at λ around 10⁵) converge to within 0.01 of the GNSS-WASP-start optimum. The table gives the best of the five.
+- **16 drones: the minimum found is the global minimum of the linear model.** The linear model's box minimum predicts the objective the full search reaches: 1.195 against 1.196, 2.196 / 2.198, 28.74 / 28.73 and 76.67 / 76.81. In straight flight that means no placement in the box does better than GNSS-WASP to first order. This is stronger than the paper's "difficult to improve in our local search".
+- **16 drones turning with precise Doppler: we find more than the paper did.** The search lowers the joint λ by 3–8% by using the full ±20 m/s of extra velocity, and pays for it with 19–33% more pseudorange λ. It doesn't matter in practice: λ stays above 1100 and P_D at 1.00. d* shrinks by 2–4%, where the paper's ratios imply under 1%.
+- **4 drones: we find less than the paper did.** Our ratios are 0.79–0.99 joint where the paper reports 0.58–0.87. The objective is strongly nonlinear here (linear model 0.42 against 63.9 at its own minimum), so neither search is a bound. One candidate reason is the H1 parametrization (finding 5): our joint basis is richer, which leaves an attacker fewer blind directions. We haven't tested that.
+- **Detection barely moves.** Monte Carlo checks of the optimized 4-drone placements, 2000 windows each, give P_D 0.036 → 0.022 and 0.360 → 0.348 in straight flight, and 1.000 → 1.000 when turning with precise Doppler. Our d* factors are 0.89–1.00, against the paper's quoted 0.76–0.96. Of those, 0.76 is √0.581. We can't derive the paper's "8%" or "0.96" from any cell of its table, so we haven't tried to match them.
+
+#### Why delays alone can't cancel the parallax
+
+Each GNSS-WASP transmitter broadcasts one signal, so any delay δ_j(t) or frequency offset f_j(t) the attacker adds to satellite j reaches every drone unchanged. In the misfit that is exactly the per-satellite, per-epoch delay and frequency nuisance the test projects out. `tests/test_core.py::test_projection_exact_under_huge_nuisances` adds per-satellite delays up to ±3 km and frequency offsets up to ±30 m/s, plus receiver clocks of ±300 km, and the residual changes by less than 10⁻⁶. The attacker's only lever on the test is therefore geometry: where the transmitters are and how they move. That is what the adaptive search above explores.
+
+Cancelling the bowl would take a different delay for each drone, which means a separate beam per victim. Two drones 30 m apart at 5 km are 6 mrad apart, so separating them at L1 (λ = 19 cm) needs an aperture of about 1.22λ/6 mrad ≈ 40 m per transmitter. Each beam would also have to track its drone, and sidelobes would still leak. That is a different and much stronger threat model, and the paper puts it out of scope.
+
+#### Slow takeover (`experiments/m6_takeover.py`, `results/m6_takeover.json`)
+
+The offset grows at 1 m/s from zero, and a sliding 10 s window is tested every second at a per-window FRR of 1/3600. There are 1000 runs at 15:00 UTC, GPS 8 satellites. Each run is one continuous 69 s stream, so overlapping windows share their noise, lags and shape error. Takeover happens at 9.5 s, between epochs, and the delay runs from takeover to the last epoch of the first window that alarms.
+
+| Condition | d | Detected in 59 s (joint) | Median / 90th pct delay, joint | Combined test | Paper |
+|---|---|---|---|---|---|
+| straight, σv 0.05 | 2 km | 1.000 | 3.5 / 4.5 s | 2.5 / 3.5 s | 1.00, 4.5 / 5.5 s |
+| straight, σv 0.05 | 5 km | 1.000 | 9.5 / 21.5 s | 9.5 / 21.5 s | 0.99, 11.5 / 24.9 s |
+| straight, σv 0.005 | 5 km | 1.000 | 9.5 / 21.5 s | 9.5 / 20.5 s | 0.96, 20.5 / 39.5 s |
+| turn 5°/s, σv 0.05 | 5 km | 1.000 | 7.5 / 10.5 s | 8.5 / 10.5 s | 1.00, 8.5 / 10.5 s |
+| turn 5°/s, σv 0.005 | 5 km | 1.000 | 0.5 / 0.5 s | 0.5 / 0.5 s | 1.00, 1.5 / 1.5 s |
+
+Detection is complete in every condition.
+- **Delays agree with the paper's to within its own resolution.** The cases with a short, sharp alarm run exactly 1 s earlier than the paper's: 3.5 against 4.5 s, and 0.5 against 1.5 s. That fits a one-epoch difference in counting. One example would be raising the alarm when the window is processed, an epoch after its last sample. We kept our stated convention rather than shifting it.
+- **The straight, precise-Doppler row is finding 5 again.** The paper ran this table with its joint test alone, and that test lost evidence in straight flight with precise Doppler. Ours doesn't, so its delays equal the ordinary-Doppler row. The paper's own caption names this row as the one the combined test improves.
+
+#### Other ways to spoof a whole swarm (`experiments/m6_family.py`, `results/m6_family.json`, `results/figures/m6_p2_spread.png`)
+
+P2 is modelled from the mirror law. On the plane at the swarm's mean height, the ground array reproduces the field the satellites produce at x + D, and above the antennas the field is reflected about that plane. Since a reflection preserves distances, this equals one point source per satellite at the reflected, shifted satellite position (`P2Source`).
+
+Lowest Monte Carlo P_D over manoeuvre (straight, 5 and 10 °/s) and σv (0.05, 0.005), 2000 windows per cell, 16 drones, 10 s:
+
+| Class | Setting | Ours, 03:00 / 15:00 | Paper | Largest change of any inter-drone distance |
+|---|---|---|---|---|
+| P0 single transmitter | 5 km | 1.00 / 1.00 (λ ≥ 2.3×10⁶) | 1.00 / 1.00 (λ > 2×10⁶) | 127 m |
+| P2 ground array | heights ±1 m | 1.00 / 1.00 | 1.00 / 1.00 | 1×10⁻⁸ m |
+| P2 ground array | heights ±0.3 m | 0.10 / 0.02 | 0.08 / 0.02 | 1×10⁻⁸ m |
+| P2 ground array | flat | 0.00 | 0.00 | 2×10⁻¹³ m |
+| P3 exact shift | — | 0.00 | 0.00 | 2×10⁻¹³ m |
+
+The mirror law checks out in the simulation:
+- The drones' fixes come out shifted by D with their heights mirrored exactly (tested).
+- No inter-drone distance changes, so the GNSS-WASP countermeasure and any other distance check are blind to P2.
+- The swarm test sees P2 once the height spread passes about ±0.5 m. Worst-case P_D crosses 0.5 at ±0.44 m (03:00) and ±0.61 m (15:00) and reaches 1.00 by ±1 m. That sits inside the paper's "between ±0.3 and ±1 m".
+
+#### Time-correlated noise (`experiments/m6_corr.py`, `results/m6_corr.json`, `results/figures/m6_corr.png`)
+
+The true noise is first-order Gauss–Markov on every pseudorange and range-rate series, with correlation time τc. The whitened test (`Detector(tau_c=…)`) is the generalized-least-squares form of the same test: every series is filtered along time by W = chol(Σ)⁻¹, and the misfit, the nuisance design and the H1 Jacobian are all built in those coordinates. So the statistic is χ²₆₄ again when τc is right; a KS test passes (tested). Each FRR comes from 2000 legitimate windows per cell, over 4 conditions, 2 epochs and 10 s and 30 s windows.
+
+| Check | Ours | Paper |
+|---|---|---|
+| White test under correlated noise, τc ≥ 2 s | FRR 0.96–1.00 | 0.88–1.00 |
+| Whitened test, τc known | FRR 0.000–0.004 | 0.0005–0.0035 |
+| Whitened test assuming 2τc, τc ≥ 10 s | FRR 0.22–0.54 | 0.27–0.61 |
+| Whitened test assuming τc/2 | FRR 0.11–0.18 at τc = 2 s, ≤ 0.03 at τc ≥ 5 s | not given |
+| P_D at 5 km, straight flight, τc ≥ 2 s, 10 s window | 0.005–0.063 | 0.00–0.12 |
+| P_D, turn with precise Doppler, τc up to 30 s | 1.00 everywhere | 1.00 |
+| P_D, turn with ordinary Doppler, 30 s window, τc = 30 s | 0.93 / 0.99 | 0.98–1.00 |
+
+Correlated noise is the one condition that defeats the test in straight flight, as the paper warns. Noise that barely changes over the window looks like the constant per-drone, per-satellite offset the parallax produces. A turn restores detection because the parallax then changes within the window while the noise doesn't. With ordinary Doppler, P_D is lowest at τc of 5–10 s and recovers at 30 s. Noise that slow is nearly constant, so the H1 patterns that vary with time stand out against it.

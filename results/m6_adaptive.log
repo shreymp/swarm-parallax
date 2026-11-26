@@ -1,0 +1,9 @@
+16 drones straight, 0.05    03:00  ratio 1.000/1.000 (paper 0.993/0.992)  literal 0.931  starts [1.0, 1.0, 1.0, 1.0, 1.0]  d* x1.000  lin 1.195/1.196  (125s)
+16 drones straight, 0.05    15:00  ratio 0.999/0.999 (paper 0.986/0.982)  literal 0.947  starts [0.999, 0.999, 0.999, 0.999, 0.999]  d* x1.000  lin 2.196/2.198  (236s)
+16 drones turn 5°/s, 0.005  03:00  ratio 0.923/1.191 (paper 0.992/1.002)  literal 0.863  starts [0.923, 0.925, 0.923, 0.923, 0.923]  d* x0.961  lin 28.742/29.019  (515s)
+16 drones turn 5°/s, 0.005  15:00  ratio 0.967/1.329 (paper 0.998/1.000)  literal 0.920  starts [0.967, 0.967, 0.967, 0.967, 0.967]  d* x0.983  lin 76.668/76.806  (801s)
+4 drones  straight, 0.05    03:00  ratio 0.794/0.794 (paper 0.739/0.739)  literal 0.772  starts [0.798, 0.794, 0.802, 0.794, 0.794]  d* x0.891  lin 0.424/63.902 MC P_D 0.036->0.022  (903s)
+4 drones  straight, 0.05    15:00  ratio 0.990/0.990 (paper 0.872/0.872)  literal 0.920  starts [0.99, 0.99, 0.99, 0.99, 0.99]  d* x0.995  lin 1.577/6.182 MC P_D 0.360->0.348  (986s)
+4 drones  turn 5°/s, 0.005  03:00  ratio 0.894/1.397 (paper 0.581/0.835)  literal 0.831  starts [0.894, 0.894, 0.894, 0.894, 0.894]  d* x0.946  lin 19.741/48.035 MC P_D 1.000->1.000  (1081s)
+4 drones  turn 5°/s, 0.005  15:00  ratio 0.951/1.625 (paper 0.793/1.013)  literal 0.894  starts [0.951, 0.953, 0.951, 0.951, 0.951]  d* x0.975  lin 49.252/81.862 MC P_D 1.000->1.000  (1201s)
+wrote results/m6_adaptive.json

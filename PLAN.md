@@ -124,7 +124,7 @@ Each milestone has a pass gate. We don't move on until it passes.
 - Because Q is precomputed, each update recomputes only μ, r and T, so it stays responsive.
 - Plan for **sliders first**. A true click-and-drag spoofer marker is a stretch goal, since plotly drag events in Jupyter are fiddly.
 
-### M6: Attacker strikes back, and stretch work (days 22–28)
+### M6: Attacker strikes back, and stretch work (days 22–28) — done 2026-11-25, see REPRODUCTION.md M6
 - P1-adaptive local search (direction, extra velocity, reference offset), first for 16 drones and then for 4. Compare with the paper's provisional 1.8% and 0.76–0.96×.
 - Write the short argument for why delay-only countermeasures can't cancel parallax.
 - Stretch goals:
@@ -155,6 +155,6 @@ Each milestone has a pass gate. We don't move on until it passes.
 
 ## 6. Decisions (2026-11-25)
 
-1. **Scope:** M1–M5 first, built thoroughly. M6 (adaptive attacker and stretch work) and M7 (write-up) come next.
+1. **Scope:** M1–M5 first, built thoroughly. M6 (adaptive attacker and stretch work) and M7 (write-up) come next. Update: M6 done, including every stretch goal (takeover, P2 and the mirror law, correlated noise; the day sweep landed in M4). M7 is the README and REPRODUCTION.md as they stand.
 2. **Constellation:** GPS and Galileo from the start. Every experiment runs two configurations: the paper's baseline (GPS only, 8 highest satellites) for one-to-one comparison, and GPS+Galileo (all satellites above 15°, one clock per system per drone). The full-day sweep moved into M4.
 3. **Downloads:** approved. Sources and sizes were checked before fetching, and SHA-256 hashes are recorded.
