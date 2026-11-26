@@ -106,5 +106,33 @@ def main():
     save_json("m6_adaptive", res)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--literal4" not in sys.argv:
     main()
+
+
+def literal_4():
+    """4-drone cells under the literal box (d from R), all five starts: does the box reading
+    explain the gap to the paper's 4-drone numbers?"""
+    res = {}
+    for cond in CONDITIONS:
+        for i, ep in enumerate(EPOCHS):
+            man, sv = CONDITIONS[cond]
+            g = Geometry(scenario("gps8", ep, man, sigma_v=sv, **SWARMS["4 drones"]))
+            det = Detector(g)
+            A = Attacker(g, det, range_from_centre=False)
+            base = A.lams(np.zeros(len(A.bound)))
+            rng = np.random.default_rng(zlib.crc32(f"adaptive literal 4 {cond} {ep}".encode()))
+            runs = [A.optimise()] + [A.optimise(A.random_start(rng)) for _ in range(N_RANDOM)]
+            best = min(runs, key=lambda r: r.f)
+            pj, pc = PAPER[("4 drones", cond)][i]
+            res[f"4 drones | {cond} | {ep}"] = dict(
+                lam_ratio=best.lam / base[0], lam_c_ratio=best.lam_c / base[1],
+                starts=[r.lam / base[0] for r in runs], dstar_factor=dstar(det, best.lam, best.lam_c) / dstar(det, *base),
+                paper=dict(lam_ratio=pj, lam_c_ratio=pc))
+            print(f"literal 4 drones {cond:17s} {ep}  ratio {best.lam / base[0]:.3f}/{best.lam_c / base[1]:.3f} "
+                  f"(paper {pj:.3f}/{pc:.3f})  starts {[round(r.lam / base[0], 3) for r in runs]}", flush=True)
+    save_json("m6_adaptive_literal4", res)
+
+
+if __name__ == "__main__" and "--literal4" in sys.argv:
+    literal_4()

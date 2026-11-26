@@ -30,7 +30,11 @@ These were fixed before comparing any detection number with the paper. They live
 4. **Long turning windows depend on the H1 reference.** With a fixed reference point, the linearized basis loses evidence over 60 s turns. Referencing it to the planned swarm-centre trajectory recovers the paper's 60 s numbers (see M3, Table 3). The paper doesn't say which it used.
 5. **Joint basis in straight flight.** The paper's joint test lost evidence in straight flight with precise Doppler (20.8 against 25.2). Ours doesn't (24.9 against 24.9). This is a parametrization difference, and the combined test covers both cases. It shows again in the slow-takeover table (M6).
 6. **The adaptive attacker's "fixed d".** With d measured from R, as the text reads, a ±200 m reference offset lets transmitters sit up to about 5.35 km from the swarm. That makes λ look 5–7% lower for 16 drones in straight flight when nothing about the attack has improved. We hold transmitters at 5 km from the swarm centre instead (M6).
-7. **The adaptive search lands elsewhere.** For 16 drones in straight flight we agree: GNSS-WASP's placement can't be improved, and for us that holds as the global minimum of the linearized problem. Turning with precise Doppler, our search finds 3–8% more reduction than the paper's. For 4 drones it finds less than the paper's (joint 0.79–0.99 against 0.58–0.87). None of this changes detection: Monte Carlo P_D at 5 km moves by at most 0.014.
+7. **The adaptive search lands elsewhere.** For 16 drones in straight flight we agree: GNSS-WASP's placement can't be improved, and for us that holds as the global minimum of the linearized problem. Turning with precise Doppler, our search finds 3–8% more reduction than the paper's.
+   - **4 drones, straight flight:** our search finds less than the paper's. The literal box halves that gap (0.772 / 0.920 against 0.739 / 0.872), so the paper may have used it there.
+   - **4 drones, turning:** the gap stays large under either reading (0.83 / 0.89 against 0.58 / 0.79), and we don't know why.
+
+   None of this changes detection: Monte Carlo P_D at 5 km moves by at most 0.014.
 8. **Takeover delays.** Ours run 1 s shorter than the paper's in the cases with a short, sharp alarm. That fits a one-epoch difference in how the delay is counted, and the text doesn't settle it.
 
 ## 3. Results against the paper
@@ -223,9 +227,16 @@ Pre-registered before comparing with the paper:
 
 **What the table shows**
 - **Every start ends in the same place.** In all eight cells, the four random starts (each beginning at λ around 10⁵) converge to within 0.01 of the GNSS-WASP-start optimum. The table gives the best of the five.
-- **16 drones: the minimum found is the global minimum of the linear model.** The linear model's box minimum predicts the objective the full search reaches: 1.195 against 1.196, 2.196 / 2.198, 28.74 / 28.73 and 76.67 / 76.81. In straight flight that means no placement in the box does better than GNSS-WASP to first order. This is stronger than the paper's "difficult to improve in our local search".
+- **16 drones: the minimum found is the global minimum of the linear model.** In each cell the linear model's box minimum agrees with the objective the full search reaches. The cells, from the GNSS-WASP starting objective to the linear prediction to the search's best, run 1.195 → 1.195 → 1.195, 2.197 → 2.196 → 2.195, 30.90 → 28.74 → 28.73 and 78.95 → 76.67 → 76.65. The true objective at the endpoint of the linear step is within 1% of the prediction. In straight flight this means no placement in the box does better than GNSS-WASP to first order, which is stronger than the paper's "difficult to improve in our local search".
 - **16 drones turning with precise Doppler: we find more than the paper did.** The search lowers the joint λ by 3–8% by using the full ±20 m/s of extra velocity, and pays for it with 19–33% more pseudorange λ. It doesn't matter in practice: λ stays above 1100 and P_D at 1.00. d* shrinks by 2–4%, where the paper's ratios imply under 1%.
-- **4 drones: we find less than the paper did.** Our ratios are 0.79–0.99 joint where the paper reports 0.58–0.87. The objective is strongly nonlinear here (linear model 0.42 against 63.9 at its own minimum), so neither search is a bound. One candidate reason is the H1 parametrization (finding 5): our joint basis is richer, which leaves an attacker fewer blind directions. We haven't tested that.
+- **4 drones: we find less than the paper did, and the box reading explains part of it.** Range-fixed, our joint ratios are 0.79–0.99 where the paper reports 0.58–0.87. With the literal box, all five starts give the table below. In straight flight the gap halves, to 0.03–0.05. The turning rows stay far apart (0.83 / 0.89 against 0.58 / 0.79), and a richer H1 basis (finding 5) can only matter there, since straight flight with ordinary Doppler has identical joint and pseudorange ratios in both works. That explanation is untested. The objective is strongly nonlinear for 4 drones: the true value at the end of the linear step is 1.7–150× the prediction, although the best found ends close to the predicted value. Neither search is a bound.
+  | 4 drones, literal box (d from R), five starts | Ours, 03:00 | Ours, 15:00 | Paper, 03:00 | Paper, 15:00 |
+  |---|---|---|---|---|
+  | straight, σv 0.05 | 0.772 / 0.772 | 0.920 / 0.920 | 0.739 / 0.739 | 0.872 / 0.872 |
+  | turn 5°/s, σv 0.005 | 0.830 / 1.222 | 0.894 / 1.594 | 0.581 / 0.835 | 0.793 / 1.013 |
+
+  For 16 drones the literal box (from the GNSS-WASP start) gives joint 0.931 / 0.947 straight and 0.863 / 0.920 turning, all of it from the extra range. The paper's 16-drone numbers fit the range-fixed reading. Its 4-drone straight numbers fit the literal one better. We can't tell which box it used.
+- **The optimum sits on the box.** In most cells the extra velocity ends at ±20 m/s, and for 4 drones the direction offset and R offset end at their limits too. The gains are therefore set by the paper's bounds; a less constrained attacker would gain more.
 - **Detection barely moves.** Monte Carlo checks of the optimized 4-drone placements, 2000 windows each, give P_D 0.036 → 0.022 and 0.360 → 0.348 in straight flight, and 1.000 → 1.000 when turning with precise Doppler. Our d* factors are 0.89–1.00, against the paper's quoted 0.76–0.96. Of those, 0.76 is √0.581. We can't derive the paper's "8%" or "0.96" from any cell of its table, so we haven't tried to match them.
 
 #### Why delays alone can't cancel the parallax
@@ -280,6 +291,7 @@ The true noise is first-order Gauss–Markov on every pseudorange and range-rate
 | Whitened test assuming 2τc, τc ≥ 10 s | FRR 0.22–0.54 | 0.27–0.61 |
 | Whitened test assuming τc/2 | FRR 0.11–0.18 at τc = 2 s, ≤ 0.03 at τc ≥ 5 s | not given |
 | P_D at 5 km, straight flight, τc ≥ 2 s, 10 s window | 0.005–0.063 | 0.00–0.12 |
+| P_D at 5 km, straight flight, 30 s window, τc ≥ 5 s (τc = 2 s: 0.10–0.47) | 0.006–0.078 | 0.00–0.12 (τc = 2 s not run) |
 | P_D, turn with precise Doppler, τc up to 30 s | 1.00 everywhere | 1.00 |
 | P_D, turn with ordinary Doppler, 30 s window, τc = 30 s | 0.93 / 0.99 | 0.98–1.00 |
 
