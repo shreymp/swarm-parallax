@@ -1,0 +1,46 @@
+gps8    straight, σv 0.05      P_D @2/5/10/20 km: 1.00/1.00  0.18/0.63  0.01/0.03  0.00/0.00   paper: 1.00/1.00  0.17/0.60  0.01/0.03  0.00/0.00
+gps8    straight, σv 0.005     P_D @2/5/10/20 km: 1.00/1.00  0.20/0.69  0.01/0.04  0.00/0.00   paper: 1.00/1.00  0.13/0.53  0.00/0.01  0.00/0.00
+gps8    turn 5°/s, σv 0.05     P_D @2/5/10/20 km: 1.00/1.00  0.59/0.92  0.03/0.05  0.00/0.00   paper: 1.00/1.00  0.47/0.86  0.00/0.04  0.00/0.00
+gps8    turn 5°/s, σv 0.005    P_D @2/5/10/20 km: 1.00/1.00  1.00/1.00  1.00/1.00  0.97/1.00   paper: 1.00/1.00  1.00/1.00  1.00/1.00  0.95/1.00
+gps8    turn 10°/s, σv 0.05    P_D @2/5/10/20 km: 1.00/1.00  1.00/1.00  0.12/0.46  0.01/0.02   paper: 1.00/1.00  0.98/1.00  0.08/0.36  0.00/0.01
+gps8    turn 10°/s, σv 0.005   P_D @2/5/10/20 km: 1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00   paper: 1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+gps_gal straight, σv 0.05      P_D @2/5/10/20 km: 1.00/1.00  0.98/0.98  0.09/0.09  0.01/0.01   paper: 1.00/1.00  0.17/0.60  0.01/0.03  0.00/0.00
+gps_gal straight, σv 0.005     P_D @2/5/10/20 km: 1.00/1.00  0.99/0.99  0.10/0.10  0.01/0.01   paper: 1.00/1.00  0.13/0.53  0.00/0.01  0.00/0.00
+gps_gal turn 5°/s, σv 0.05     P_D @2/5/10/20 km: 1.00/1.00  1.00/1.00  0.33/0.25  0.01/0.01   paper: 1.00/1.00  0.47/0.86  0.00/0.04  0.00/0.00
+gps_gal turn 5°/s, σv 0.005    P_D @2/5/10/20 km: 1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00   paper: 1.00/1.00  1.00/1.00  1.00/1.00  0.95/1.00
+gps_gal turn 10°/s, σv 0.05    P_D @2/5/10/20 km: 1.00/1.00  1.00/1.00  0.99/0.96  0.10/0.06   paper: 1.00/1.00  0.98/1.00  0.08/0.36  0.00/0.01
+gps_gal turn 10°/s, σv 0.005   P_D @2/5/10/20 km: 1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00   paper: 1.00/1.00  1.00/1.00  1.00/1.00  1.00/1.00
+[tableS2 done in 43s]
+wrote results/m4_tableS2.json
+size gps8    2x2 03:00: MC 0.031  analytic 0.022  dof 59
+size gps8    2x2 15:00: MC 0.364  analytic 0.305  dof 59
+size gps8    3x3 03:00: MC 0.087  analytic 0.064  dof 64
+size gps8    3x3 15:00: MC 0.421  analytic 0.367  dof 64
+size gps8    4x4 03:00: MC 0.176  analytic 0.146  dof 64
+size gps8    4x4 15:00: MC 0.661  analytic 0.593  dof 64
+size gps8    5x5 03:00: MC 0.322  analytic 0.289  dof 64
+size gps8    5x5 15:00: MC 0.874  analytic 0.826  dof 64
+size gps8    6x6 03:00: MC 0.572  analytic 0.507  dof 64
+size gps8    6x6 15:00: MC 0.968  analytic 0.956  dof 64
+size gps_gal 2x2 03:00: MC 0.779  analytic 0.683  dof 126
+size gps_gal 2x2 15:00: MC 0.856  analytic 0.790  dof 118
+size gps_gal 3x3 03:00: MC 0.895  analytic 0.827  dof 136
+size gps_gal 3x3 15:00: MC 0.911  analytic 0.854  dof 128
+size gps_gal 4x4 03:00: MC 0.985  analytic 0.969  dof 136
+size gps_gal 4x4 15:00: MC 0.988  analytic 0.972  dof 128
+size gps_gal 5x5 03:00: MC 0.999  analytic 0.998  dof 136
+size gps_gal 5x5 15:00: MC 1.000  analytic 0.999  dof 128
+size gps_gal 6x6 03:00: MC 1.000  analytic 1.000  dof 136
+size gps_gal 6x6 15:00: MC 1.000  analytic 1.000  dof 128
+[size done in 34s]
+wrote results/m4_size.json
+day GPS          straight, σv 0.05            P_D median 0.52 min 0.06  (sats 6-10); MC spot |MC-analytic| max 0.08
+day GPS          turn 5°/s, σv 0.05           P_D median 0.85 min 0.17  (sats 6-10); MC spot |MC-analytic| max 0.02
+day GPS          turn 5°/s, σv 0.005          P_D median 1.00 min 1.00  (sats 6-10); MC spot |MC-analytic| max 0.00
+day GPS          turn 5°/s, σv 0.005, 10 km   P_D median 1.00 min 0.59  (sats 6-10); MC spot |MC-analytic| max 0.00
+day GPS+Galileo  straight, σv 0.05            P_D median 0.91 min 0.26  (sats 11-20); MC spot |MC-analytic| max 0.09
+day GPS+Galileo  turn 5°/s, σv 0.05           P_D median 1.00 min 0.63  (sats 11-20); MC spot |MC-analytic| max 0.00
+day GPS+Galileo  turn 5°/s, σv 0.005          P_D median 1.00 min 1.00  (sats 11-20); MC spot |MC-analytic| max 0.00
+day GPS+Galileo  turn 5°/s, σv 0.005, 10 km   P_D median 1.00 min 1.00  (sats 11-20); MC spot |MC-analytic| max 0.00
+[day done in 234s]
+wrote results/m4_day.json

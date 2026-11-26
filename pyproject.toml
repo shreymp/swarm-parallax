@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swarm-parallax"
+version = "0.1.0"
+description = "Independent reproduction of transmitter-parallax detection of formation-preserving GNSS spoofing of drone swarms (arXiv 2611.26023)"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.1",
+    "scipy>=1.14",
+    "matplotlib>=3.9",
+    "skyfield>=1.49",
+    "georinex>=1.16",
+    "pandas>=2.2",
+    "xarray>=2024.6",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+demo = ["jupyterlab>=4.2", "ipywidgets>=8.1", "plotly>=5.24", "anywidget>=0.9", "nbformat>=5.10"]
+dev = ["pytest>=8.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

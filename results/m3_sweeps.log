@@ -1,0 +1,33 @@
+sweep gps8    size 2x2       d* 2.7/4.5 km  P_D@5km 0.02/0.31
+sweep gps8    size 3x3       d* 3.3/4.6 km  P_D@5km 0.06/0.37
+sweep gps8    size 4x4       d* 3.9/5.2 km  P_D@5km 0.15/0.59
+sweep gps8    size 5x5       d* 4.4/5.9 km  P_D@5km 0.29/0.83
+sweep gps8    size 6x6       d* 5.0/6.7 km  P_D@5km 0.51/0.96
+sweep gps8    width 45 m     d* 1.0/1.3 km  P_D@5km 0.00/0.00
+sweep gps8    width 90 m     d* 3.9/5.2 km  P_D@5km 0.15/0.59
+sweep gps8    width 150 m    d* 10.7/14.5 km  P_D@5km 1.00/1.00
+sweep gps8    width 300 m    d* 42.7/57.9 km  P_D@5km 1.00/1.00
+sweep gps8    turn 0°/s      d* 3.9/5.2 km  P_D@5km 0.15/0.59
+sweep gps8    turn 2°/s      d* 11.4/16.1 km  P_D@5km 1.00/1.00
+sweep gps8    turn 5°/s      d* 27.4/44.1 km  P_D@5km 1.00/1.00
+sweep gps8    turn 10°/s     d* 60.4/85.1 km  P_D@5km 1.00/1.00
+sweep gps8    window 10 s    d* 3.9/5.2 km  P_D@5km 0.15/0.59
+sweep gps8    window 30 s    d* 6.0/8.9 km  P_D@5km 0.85/1.00
+sweep gps8    window 60 s    d* 8.0/12.5 km  P_D@5km 1.00/1.00
+sweep gps_gal size 2x2       d* 5.5/5.8 km  P_D@5km 0.68/0.79
+sweep gps_gal size 3x3       d* 5.9/6.0 km  P_D@5km 0.83/0.85
+sweep gps_gal size 4x4       d* 6.7/6.7 km  P_D@5km 0.97/0.97
+sweep gps_gal size 5x5       d* 7.6/7.6 km  P_D@5km 1.00/1.00
+sweep gps_gal size 6x6       d* 8.6/8.6 km  P_D@5km 1.00/1.00
+sweep gps_gal width 45 m     d* 1.7/1.7 km  P_D@5km 0.00/0.00
+sweep gps_gal width 90 m     d* 6.7/6.7 km  P_D@5km 0.97/0.97
+sweep gps_gal width 150 m    d* 18.6/18.7 km  P_D@5km 1.00/1.00
+sweep gps_gal width 300 m    d* 74.2/74.7 km  P_D@5km 1.00/1.00
+sweep gps_gal turn 0°/s      d* 6.7/6.7 km  P_D@5km 0.97/0.97
+sweep gps_gal turn 2°/s      d* 24.0/21.6 km  P_D@5km 1.00/1.00
+sweep gps_gal turn 5°/s      d* 61.4/58.1 km  P_D@5km 1.00/1.00
+sweep gps_gal turn 10°/s     d* 124.4/117.4 km  P_D@5km 1.00/1.00
+sweep gps_gal window 10 s    d* 6.7/6.7 km  P_D@5km 0.97/0.97
+sweep gps_gal window 30 s    d* 11.4/11.4 km  P_D@5km 1.00/1.00
+sweep gps_gal window 60 s    d* 16.0/16.0 km  P_D@5km 1.00/1.00
+wrote results/m3_analytic_sweeps.json

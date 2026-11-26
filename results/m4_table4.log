@@ -1,0 +1,44 @@
+gps8    straight, σv 0.05            03:00: ours 0.194  B1/B1w/B1c 0.004/0.009/0.004  B2 0.001  (FRR 0.0016, analytic 0.15, dof 64, 3s)
+gps8    straight, σv 0.05            15:00: ours 0.668  B1/B1w/B1c 0.001/0.003/0.001  B2 0.006  (FRR 0.0016, analytic 0.59, dof 64, 3s)
+        paper: B1max ≤0.03, B2 0.01/0.06, ours 0.18/0.59
+gps8    straight, σv 0.005           03:00: ours 0.183  B1/B1w/B1c 0.003/0.008/0.004  B2 0.002  (FRR 0.0022, analytic 0.15, dof 64, 3s)
+gps8    straight, σv 0.005           15:00: ours 0.678  B1/B1w/B1c 0.002/0.002/0.001  B2 0.003  (FRR 0.0017, analytic 0.59, dof 64, 3s)
+        paper: B1max ≤0.05, B2 0.00/0.07, ours 0.14/0.61
+gps8    turn 5°/s, σv 0.05           03:00: ours 0.588  B1/B1w/B1c 0.004/0.005/0.003  B2 0.001  (FRR 0.0017, analytic 0.57, dof 64, 3s)
+gps8    turn 5°/s, σv 0.05           15:00: ours 0.909  B1/B1w/B1c 0.000/0.004/0.002  B2 0.004  (FRR 0.0022, analytic 0.91, dof 64, 3s)
+        paper: B1max ≤0.01, B2 0.00/0.02, ours 0.48/0.88
+gps8    turn 5°/s, σv 0.005          03:00: ours 1.000  B1/B1w/B1c 0.003/0.007/0.003  B2 0.003  (FRR 0.0016, analytic 1.00, dof 64, 3s)
+gps8    turn 5°/s, σv 0.005          15:00: ours 1.000  B1/B1w/B1c 0.002/0.002/0.000  B2 0.004  (FRR 0.0022, analytic 1.00, dof 64, 3s)
+        paper: B1max ≤0.01, B2 0.01/0.02, ours 1.00/1.00
+gps8    turn 5°/s, σv 0.005, 10 km   03:00: ours 1.000  B1/B1w/B1c 0.004/0.002/0.004  B2 0.001  (FRR 0.0018, analytic 1.00, dof 64, 3s)
+gps8    turn 5°/s, σv 0.005, 10 km   15:00: ours 1.000  B1/B1w/B1c 0.001/0.002/0.002  B2 0.004  (FRR 0.0022, analytic 1.00, dof 64, 3s)
+        paper: B1max <0.01, B2 0.00/0.01, ours 1.00/1.00
+gps8    GNSS-WASP grid, static       03:00: ours 0.067  B1/B1w/B1c 0.007/0.021/0.013  B2 0.007  (FRR 0.0010, analytic 0.06, dof 60, 1s)
+gps8    GNSS-WASP grid, static       15:00: ours 0.721  B1/B1w/B1c 0.002/0.001/0.002  B2 0.021  (FRR 0.0013, analytic 0.67, dof 60, 1s)
+        paper: B1max ≤0.15, B2 0.01/0.36, ours 0.09/0.69
+gps8    GNSS-WASP grid, turn 10°/s   03:00: ours 0.982  B1/B1w/B1c 0.001/0.011/0.006  B2 0.006  (FRR 0.0019, analytic 0.98, dof 60, 1s)
+gps8    GNSS-WASP grid, turn 10°/s   15:00: ours 0.996  B1/B1w/B1c 0.001/0.001/0.004  B2 0.015  (FRR 0.0022, analytic 1.00, dof 60, 1s)
+        paper: B1max ≤0.07, B2 0.02/0.34, ours 0.88/1.00
+gps_gal straight, σv 0.05            03:00: ours 0.987  B1/B1w/B1c 0.001/0.003/0.002  B2 0.004  (FRR 0.0010, analytic 0.97, dof 136, 6s)
+gps_gal straight, σv 0.05            15:00: ours 0.987  B1/B1w/B1c 0.002/0.004/0.006  B2 0.010  (FRR 0.0015, analytic 0.97, dof 128, 6s)
+        paper: B1max ≤0.03, B2 0.01/0.06, ours 0.18/0.59
+gps_gal straight, σv 0.005           03:00: ours 0.990  B1/B1w/B1c 0.005/0.006/0.004  B2 0.006  (FRR 0.0016, analytic 0.97, dof 136, 6s)
+gps_gal straight, σv 0.005           15:00: ours 0.989  B1/B1w/B1c 0.003/0.004/0.004  B2 0.005  (FRR 0.0020, analytic 0.97, dof 128, 5s)
+        paper: B1max ≤0.05, B2 0.00/0.07, ours 0.14/0.61
+gps_gal turn 5°/s, σv 0.05           03:00: ours 1.000  B1/B1w/B1c 0.003/0.005/0.003  B2 0.004  (FRR 0.0022, analytic 1.00, dof 136, 6s)
+gps_gal turn 5°/s, σv 0.05           15:00: ours 1.000  B1/B1w/B1c 0.003/0.002/0.002  B2 0.003  (FRR 0.0021, analytic 1.00, dof 128, 6s)
+        paper: B1max ≤0.01, B2 0.00/0.02, ours 0.48/0.88
+gps_gal turn 5°/s, σv 0.005          03:00: ours 1.000  B1/B1w/B1c 0.003/0.004/0.004  B2 0.003  (FRR 0.0019, analytic 1.00, dof 136, 6s)
+gps_gal turn 5°/s, σv 0.005          15:00: ours 1.000  B1/B1w/B1c 0.003/0.002/0.003  B2 0.006  (FRR 0.0021, analytic 1.00, dof 128, 6s)
+        paper: B1max ≤0.01, B2 0.01/0.02, ours 1.00/1.00
+gps_gal turn 5°/s, σv 0.005, 10 km   03:00: ours 1.000  B1/B1w/B1c 0.003/0.004/0.004  B2 0.002  (FRR 0.0015, analytic 1.00, dof 136, 7s)
+gps_gal turn 5°/s, σv 0.005, 10 km   15:00: ours 1.000  B1/B1w/B1c 0.003/0.003/0.004  B2 0.001  (FRR 0.0021, analytic 1.00, dof 128, 6s)
+        paper: B1max <0.01, B2 0.00/0.01, ours 1.00/1.00
+gps_gal GNSS-WASP grid, static       03:00: ours 0.983  B1/B1w/B1c 0.002/0.003/0.004  B2 0.018  (FRR 0.0014, analytic 0.97, dof 128, 2s)
+gps_gal GNSS-WASP grid, static       15:00: ours 0.992  B1/B1w/B1c 0.003/0.005/0.003  B2 0.025  (FRR 0.0013, analytic 0.99, dof 120, 2s)
+        paper: B1max ≤0.15, B2 0.01/0.36, ours 0.09/0.69
+gps_gal GNSS-WASP grid, turn 10°/s   03:00: ours 1.000  B1/B1w/B1c 0.002/0.006/0.003  B2 0.021  (FRR 0.0019, analytic 1.00, dof 128, 1s)
+gps_gal GNSS-WASP grid, turn 10°/s   15:00: ours 1.000  B1/B1w/B1c 0.002/0.002/0.002  B2 0.035  (FRR 0.0019, analytic 1.00, dof 120, 2s)
+        paper: B1max ≤0.07, B2 0.02/0.34, ours 0.88/1.00
+[table4 done in 97s]
+wrote results/m4_table4.json
