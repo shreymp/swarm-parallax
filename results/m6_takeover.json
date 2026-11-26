@@ -1,0 +1,112 @@
+{
+  "n_runs": 1000,
+  "frr_window": 0.0002777777777777778,
+  "t_takeover": 9.5,
+  "results": {
+    "straight, 0.05, 2 km": {
+      "joint": {
+        "detected": 1.0,
+        "median_delay": 3.5,
+        "p90_delay": 4.5,
+        "offset_at_alarm_median": 3.5,
+        "false_alarm_window0": 0.0
+      },
+      "combined": {
+        "detected": 1.0,
+        "median_delay": 2.5,
+        "p90_delay": 3.5,
+        "offset_at_alarm_median": 2.5,
+        "false_alarm_window0": 0.0
+      },
+      "paper": {
+        "detected": 1.0,
+        "median_delay": 4.5,
+        "p90_delay": 5.5
+      }
+    },
+    "straight, 0.05, 5 km": {
+      "joint": {
+        "detected": 1.0,
+        "median_delay": 9.5,
+        "p90_delay": 21.5,
+        "offset_at_alarm_median": 9.5,
+        "false_alarm_window0": 0.0
+      },
+      "combined": {
+        "detected": 1.0,
+        "median_delay": 9.5,
+        "p90_delay": 21.5,
+        "offset_at_alarm_median": 9.5,
+        "false_alarm_window0": 0.0
+      },
+      "paper": {
+        "detected": 0.99,
+        "median_delay": 11.5,
+        "p90_delay": 24.9
+      }
+    },
+    "straight, 0.005, 5 km": {
+      "joint": {
+        "detected": 1.0,
+        "median_delay": 9.5,
+        "p90_delay": 21.5,
+        "offset_at_alarm_median": 9.5,
+        "false_alarm_window0": 0.0
+      },
+      "combined": {
+        "detected": 1.0,
+        "median_delay": 9.5,
+        "p90_delay": 20.5,
+        "offset_at_alarm_median": 9.5,
+        "false_alarm_window0": 0.001
+      },
+      "paper": {
+        "detected": 0.96,
+        "median_delay": 20.5,
+        "p90_delay": 39.5
+      }
+    },
+    "turn 5\u00b0/s, 0.05, 5 km": {
+      "joint": {
+        "detected": 1.0,
+        "median_delay": 7.5,
+        "p90_delay": 10.5,
+        "offset_at_alarm_median": 7.5,
+        "false_alarm_window0": 0.0
+      },
+      "combined": {
+        "detected": 1.0,
+        "median_delay": 8.5,
+        "p90_delay": 10.5,
+        "offset_at_alarm_median": 8.5,
+        "false_alarm_window0": 0.0
+      },
+      "paper": {
+        "detected": 1.0,
+        "median_delay": 8.5,
+        "p90_delay": 10.5
+      }
+    },
+    "turn 5\u00b0/s, 0.005, 5 km": {
+      "joint": {
+        "detected": 1.0,
+        "median_delay": 0.5,
+        "p90_delay": 0.5,
+        "offset_at_alarm_median": 0.5,
+        "false_alarm_window0": 0.0
+      },
+      "combined": {
+        "detected": 1.0,
+        "median_delay": 0.5,
+        "p90_delay": 0.5,
+        "offset_at_alarm_median": 0.5,
+        "false_alarm_window0": 0.0
+      },
+      "paper": {
+        "detected": 1.0,
+        "median_delay": 1.5,
+        "p90_delay": 1.5
+      }
+    }
+  }
+}

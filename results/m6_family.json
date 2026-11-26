@@ -1,0 +1,824 @@
+{
+  "table": {
+    "P0 single transmitter, 5 km": {
+      "03:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 2327547.4247367773,
+            "lam_c": 2327546.717758319,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206130219
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 2327617.905920908,
+            "lam_c": 2327546.717758319,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206130219
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 2365639.257658248,
+            "lam_c": 2365702.0950255794,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206130219
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 2365282.4887983473,
+            "lam_c": 2365702.0950255794,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206130219
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 2435807.391363604,
+            "lam_c": 2436006.248273409,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206130219
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 2435467.767688985,
+            "lam_c": 2436006.248273409,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206130219
+          }
+        ],
+        "pd_mc_min": 1.0,
+        "pd_analytic_min": 1.0,
+        "worst": "straight, 0.05",
+        "lam_min": 2327547.4247367773,
+        "max_dist_change": 127.2792206130219
+      },
+      "15:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 2409322.056724737,
+            "lam_c": 2409321.319022201,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.27922061259254
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 2409402.0183407497,
+            "lam_c": 2409321.319022201,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.27922061259254
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 2433295.0416458827,
+            "lam_c": 2433312.2692800285,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.27922061339702
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 2433128.8106677877,
+            "lam_c": 2433312.2692800285,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.27922061339702
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 2478916.610911722,
+            "lam_c": 2478986.7836942733,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206127503
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 2478583.173558213,
+            "lam_c": 2478986.7836942733,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 127.2792206127503
+          }
+        ],
+        "pd_mc_min": 1.0,
+        "pd_analytic_min": 1.0,
+        "worst": "straight, 0.05",
+        "lam_min": 2409322.056724737,
+        "max_dist_change": 127.27922061339702
+      },
+      "paper": "1.00 / 1.00"
+    },
+    "P1 GNSS-WASP, 5 km": {
+      "03:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 24.909809231894222,
+            "lam_c": 24.909765161038294,
+            "pd_analytic": 0.1461458224636259,
+            "pd_mc": 0.187,
+            "max_dist_change": 0.228153336240851
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 24.914315224218853,
+            "lam_c": 24.909765161038294,
+            "pd_analytic": 0.1462160811903276,
+            "pd_mc": 0.197,
+            "max_dist_change": 0.228153336240851
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 44.87822497206929,
+            "lam_c": 32.65223186781889,
+            "pd_analytic": 0.5730801027329329,
+            "pd_mc": 0.5615,
+            "max_dist_change": 0.3246292434765081
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 1255.2715474931454,
+            "lam_c": 32.65223186781889,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 0.3246292434765081
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 95.65580680270301,
+            "lam_c": 34.855744716538815,
+            "pd_analytic": 0.996319220809591,
+            "pd_mc": 0.9965,
+            "max_dist_change": 0.4239642175086118
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 6115.261577626785,
+            "lam_c": 34.855744716538815,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 0.4239642175086118
+          }
+        ],
+        "pd_mc_min": 0.187,
+        "pd_analytic_min": 0.1461458224636259,
+        "worst": "straight, 0.05",
+        "lam_min": 24.909809231894222,
+        "max_dist_change": 0.4239642175086118
+      },
+      "15:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 45.77994049477714,
+            "lam_c": 45.7798947680282,
+            "pd_analytic": 0.593051644684901,
+            "pd_mc": 0.659,
+            "max_dist_change": 0.0748874213198718
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 45.78479841241381,
+            "lam_c": 45.7798947680282,
+            "pd_analytic": 0.5931582828842306,
+            "pd_mc": 0.672,
+            "max_dist_change": 0.0748874213198718
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 67.26806437624333,
+            "lam_c": 35.06228016397262,
+            "pd_analytic": 0.9145425755203652,
+            "pd_mc": 0.9135,
+            "max_dist_change": 0.10318084021279361
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 3255.6472785041037,
+            "lam_c": 35.06228016397262,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 0.10318084021279361
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 159.64990914823304,
+            "lam_c": 38.58740841404051,
+            "pd_analytic": 0.9999998790211438,
+            "pd_mc": 1.0,
+            "max_dist_change": 0.12088054093872813
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 12144.943815461978,
+            "lam_c": 38.58740841404051,
+            "pd_analytic": 1.0,
+            "pd_mc": 1.0,
+            "max_dist_change": 0.12088054093872813
+          }
+        ],
+        "pd_mc_min": 0.659,
+        "pd_analytic_min": 0.593051644684901,
+        "worst": "straight, 0.05",
+        "lam_min": 45.77994049477714,
+        "max_dist_change": 0.12088054093872813
+      },
+      "paper": "(Table S2)"
+    },
+    "P2 ground array, heights \u00b11 m": {
+      "03:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 216.2666147222578,
+            "lam_c": 216.26693110200307,
+            "pd_analytic": 0.9999999999989444,
+            "pd_mc": 1.0,
+            "max_dist_change": 6.676927455373516e-09
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 216.33715324367898,
+            "lam_c": 216.26693110200307,
+            "pd_analytic": 0.9999999999989607,
+            "pd_mc": 1.0,
+            "max_dist_change": 6.676927455373516e-09
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 222.5400590664109,
+            "lam_c": 226.44961928047348,
+            "pd_analytic": 0.9999999999998922,
+            "pd_mc": 1.0,
+            "max_dist_change": 8.769660553298309e-09
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 196.7349695063708,
+            "lam_c": 226.44961928047348,
+            "pd_analytic": 0.9999999999998922,
+            "pd_mc": 1.0,
+            "max_dist_change": 8.769660553298309e-09
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 231.35143511298935,
+            "lam_c": 243.34760566331545,
+            "pd_analytic": 0.9999999999999989,
+            "pd_mc": 1.0,
+            "max_dist_change": 9.889163266052492e-09
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 203.1799111611914,
+            "lam_c": 243.34760566331545,
+            "pd_analytic": 0.9999999999999989,
+            "pd_mc": 1.0,
+            "max_dist_change": 9.889163266052492e-09
+          }
+        ],
+        "pd_mc_min": 1.0,
+        "pd_analytic_min": 0.9999999999989444,
+        "worst": "straight, 0.05",
+        "lam_min": 196.7349695063708,
+        "max_dist_change": 9.889163266052492e-09
+      },
+      "15:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 111.26182312600439,
+            "lam_c": 111.26102167928066,
+            "pd_analytic": 0.999574628341735,
+            "pd_mc": 1.0,
+            "max_dist_change": 6.789626638692425e-09
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 111.72375765475884,
+            "lam_c": 111.26102167928066,
+            "pd_analytic": 0.9996025527016388,
+            "pd_mc": 0.9995,
+            "max_dist_change": 6.789626638692425e-09
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 119.00982082368327,
+            "lam_c": 120.50563502899581,
+            "pd_analytic": 0.9998950693618748,
+            "pd_mc": 1.0,
+            "max_dist_change": 9.710731774248416e-09
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 95.0066426986917,
+            "lam_c": 120.50563502899581,
+            "pd_analytic": 0.9998950693618748,
+            "pd_mc": 1.0,
+            "max_dist_change": 9.710731774248416e-09
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 131.1548662609383,
+            "lam_c": 137.20766447060623,
+            "pd_analytic": 0.9999931714163653,
+            "pd_mc": 1.0,
+            "max_dist_change": 1.1559905033209361e-08
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 88.45916077621231,
+            "lam_c": 137.20766447060623,
+            "pd_analytic": 0.9999931714163653,
+            "pd_mc": 1.0,
+            "max_dist_change": 1.1559905033209361e-08
+          }
+        ],
+        "pd_mc_min": 0.9995,
+        "pd_analytic_min": 0.999574628341735,
+        "worst": "straight, 0.005",
+        "lam_min": 88.45916077621231,
+        "max_dist_change": 1.1559905033209361e-08
+      },
+      "paper": "1.00 / 1.00"
+    },
+    "P2 ground array, heights \u00b10.3 m": {
+      "03:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 19.37472504470387,
+            "lam_c": 19.37475387531966,
+            "pd_analytic": 0.07465871999811578,
+            "pd_mc": 0.095,
+            "max_dist_change": 1.2089941492376965e-08
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 19.38106954845721,
+            "lam_c": 19.37475387531966,
+            "pd_analytic": 0.0747234398739073,
+            "pd_mc": 0.118,
+            "max_dist_change": 1.2089941492376965e-08
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 19.931425612733133,
+            "lam_c": 20.288623726991958,
+            "pd_analytic": 0.084417238571212,
+            "pd_mc": 0.1175,
+            "max_dist_change": 7.620872821689773e-09
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 17.589581730302207,
+            "lam_c": 20.288623726991958,
+            "pd_analytic": 0.084417238571212,
+            "pd_mc": 0.111,
+            "max_dist_change": 7.620872821689773e-09
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 20.72208435199769,
+            "lam_c": 21.813604133852575,
+            "pd_analytic": 0.10249144865463003,
+            "pd_mc": 0.134,
+            "max_dist_change": 7.944159108319582e-09
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 18.193368755858476,
+            "lam_c": 21.813604133852575,
+            "pd_analytic": 0.10249144865463003,
+            "pd_mc": 0.1305,
+            "max_dist_change": 7.944159108319582e-09
+          }
+        ],
+        "pd_mc_min": 0.095,
+        "pd_analytic_min": 0.07465871999811578,
+        "worst": "straight, 0.05",
+        "lam_min": 17.589581730302207,
+        "max_dist_change": 1.2089941492376965e-08
+      },
+      "15:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 9.936063240745435,
+            "lam_c": 9.935990880654842,
+            "pd_analytic": 0.014813556845388735,
+            "pd_mc": 0.0195,
+            "max_dist_change": 8.267591056210222e-09
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 9.973244982309303,
+            "lam_c": 9.935990880654842,
+            "pd_analytic": 0.014930316761022836,
+            "pd_mc": 0.0275,
+            "max_dist_change": 8.267591056210222e-09
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 10.641652689348955,
+            "lam_c": 10.776683084171207,
+            "pd_analytic": 0.017632298562578107,
+            "pd_mc": 0.028,
+            "max_dist_change": 8.39095548599289e-09
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 8.4826760168519,
+            "lam_c": 10.776683084171207,
+            "pd_analytic": 0.017632298562578107,
+            "pd_mc": 0.0225,
+            "max_dist_change": 8.39095548599289e-09
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 11.742496033617023,
+            "lam_c": 12.284184260943608,
+            "pd_analytic": 0.023700436346425054,
+            "pd_mc": 0.0315,
+            "max_dist_change": 9.24396204027289e-09
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 7.872216404029155,
+            "lam_c": 12.284184260943608,
+            "pd_analytic": 0.023700436346425054,
+            "pd_mc": 0.0345,
+            "max_dist_change": 9.24396204027289e-09
+          }
+        ],
+        "pd_mc_min": 0.0195,
+        "pd_analytic_min": 0.014813556845388735,
+        "worst": "straight, 0.05",
+        "lam_min": 7.872216404029155,
+        "max_dist_change": 9.24396204027289e-09
+      },
+      "paper": "0.08 / 0.02"
+    },
+    "P2 ground array, flat": {
+      "03:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 1.8486804284663834e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.0015,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 3.1357847594323074e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.003,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 5.315151178844474e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.0035,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 7.59035160465878e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.001,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 6.877185880714258e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.0015,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 1.1536430423060166e-20,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.003,
+            "max_dist_change": 1.5631940186722204e-13
+          }
+        ],
+        "pd_mc_min": 0.001,
+        "pd_analytic_min": 0.0009765625000000041,
+        "worst": "turn5, 0.005",
+        "lam_min": 1.8486804284663834e-23,
+        "max_dist_change": 1.5631940186722204e-13
+      },
+      "15:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 1.3908271394341225e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.001,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 1.6962762291560583e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.003,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 4.921027429675808e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.0015,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 8.183064150483813e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.0015,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 4.521803523520811e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.0025,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 7.886301995441454e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000041,
+            "pd_mc": 0.002,
+            "max_dist_change": 1.5631940186722204e-13
+          }
+        ],
+        "pd_mc_min": 0.001,
+        "pd_analytic_min": 0.0009765625000000041,
+        "worst": "straight, 0.05",
+        "lam_min": 1.3908271394341225e-23,
+        "max_dist_change": 1.5631940186722204e-13
+      },
+      "paper": "0.00"
+    },
+    "P3 exact shift": {
+      "03:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 2.7183287489043676e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.001,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 3.710405018811761e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.002,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 4.7474039647119736e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.002,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 8.32153861456039e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.0015,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 3.2513506825171143e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.0025,
+            "max_dist_change": 1.4921397450962104e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 9.817476693713294e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.0,
+            "max_dist_change": 1.4921397450962104e-13
+          }
+        ],
+        "pd_mc_min": 0.0,
+        "pd_analytic_min": 0.0009765625000000165,
+        "worst": "turn10, 0.005",
+        "lam_min": 2.7183287489043676e-23,
+        "max_dist_change": 1.5631940186722204e-13
+      },
+      "15:00": {
+        "cells": [
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.05,
+            "lam": 1.2231005128325268e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.002,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "straight",
+            "sigma_v": 0.005,
+            "lam": 2.2062447093555895e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.002,
+            "max_dist_change": 1.4210854715202004e-14
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.05,
+            "lam": 6.795225474402637e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.002,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn5",
+            "sigma_v": 0.005,
+            "lam": 1.0811287195471551e-20,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.0025,
+            "max_dist_change": 1.5631940186722204e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.05,
+            "lam": 3.8997649471748144e-23,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.004,
+            "max_dist_change": 1.4921397450962104e-13
+          },
+          {
+            "manoeuvre": "turn10",
+            "sigma_v": 0.005,
+            "lam": 7.692991979470243e-21,
+            "lam_c": 0.0,
+            "pd_analytic": 0.0009765625000000165,
+            "pd_mc": 0.003,
+            "max_dist_change": 1.4921397450962104e-13
+          }
+        ],
+        "pd_mc_min": 0.002,
+        "pd_analytic_min": 0.0009765625000000165,
+        "worst": "straight, 0.05",
+        "lam_min": 1.2231005128325268e-23,
+        "max_dist_change": 1.5631940186722204e-13
+      },
+      "paper": "0.00"
+    }
+  },
+  "spread": {
+    "spreads": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "pd_min": {
+      "03:00": [
+        0.0009765625000000041,
+        0.001997289487394583,
+        0.0110885321737899,
+        0.07465871999811578,
+        0.3320474528725953,
+        0.7516566206198204,
+        0.9690440042240446,
+        0.9990510166135259,
+        0.9999941834208839,
+        0.9999999999989444,
+        1.0,
+        1.0
+      ],
+      "15:00": [
+        0.0009765625000000041,
+        0.0014247208026123234,
+        0.0038898957720604897,
+        0.014813556845388735,
+        0.05860822594082862,
+        0.19217339785686477,
+        0.4570532998619012,
+        0.7591179063938439,
+        0.9396523392660258,
+        0.999574628341735,
+        0.9999999933409298,
+        1.0
+      ]
+    }
+  }
+}

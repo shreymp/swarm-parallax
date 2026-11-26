@@ -31,7 +31,7 @@ MANOEUVRES = {
 
 
 def scenario(config="gps8", epoch="03:00", manoeuvre="straight", **kw) -> Scenario:
-    return Scenario(t0_utc=EPOCHS[epoch], **{**CONFIGS[config], **MANOEUVRES[manoeuvre], **kw})
+    return Scenario(**{"t0_utc": EPOCHS[epoch], **CONFIGS[config], **MANOEUVRES[manoeuvre], **kw})
 
 
 def save_json(name, obj):

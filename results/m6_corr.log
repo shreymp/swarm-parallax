@@ -1,0 +1,95 @@
+K=10 03:00 straight σv 0.05  τc  0.0: P_D MC 0.183 (analytic 0.146, λ 24.9/24.9)  FRR whitened 0.0010  white test nan
+K=10 03:00 straight σv 0.05  τc  2.0: P_D MC 0.018 (analytic 0.014, λ 9.5/9.5)  FRR whitened 0.0015  white test 0.972
+K=10 03:00 straight σv 0.05  τc  5.0: P_D MC 0.012 (analytic 0.006, λ 5.9/5.9)  FRR whitened 0.0010  white test 0.997
+K=10 03:00 straight σv 0.05  τc 10.0: P_D MC 0.007 (analytic 0.004, λ 4.6/4.6)  FRR whitened 0.0010  white test 1.000
+K=10 03:00 straight σv 0.05  τc 30.0: P_D MC 0.007 (analytic 0.003, λ 3.7/3.7)  FRR whitened 0.0025  white test 0.998
+K=10 03:00 straight σv 0.005 τc  0.0: P_D MC 0.204 (analytic 0.146, λ 24.9/24.9)  FRR whitened 0.0030  white test nan
+K=10 03:00 straight σv 0.005 τc  2.0: P_D MC 0.024 (analytic 0.014, λ 9.5/9.5)  FRR whitened 0.0030  white test 0.987
+K=10 03:00 straight σv 0.005 τc  5.0: P_D MC 0.009 (analytic 0.006, λ 5.9/5.9)  FRR whitened 0.0020  white test 1.000
+K=10 03:00 straight σv 0.005 τc 10.0: P_D MC 0.010 (analytic 0.004, λ 4.6/4.6)  FRR whitened 0.0015  white test 1.000
+K=10 03:00 straight σv 0.005 τc 30.0: P_D MC 0.005 (analytic 0.003, λ 3.7/3.7)  FRR whitened 0.0015  white test 1.000
+K=10 03:00 turn5    σv 0.05  τc  0.0: P_D MC 0.593 (analytic 0.573, λ 44.9/32.7)  FRR whitened 0.0000  white test nan
+K=10 03:00 turn5    σv 0.05  τc  2.0: P_D MC 0.060 (analytic 0.053, λ 17.0/12.3)  FRR whitened 0.0025  white test 0.963
+K=10 03:00 turn5    σv 0.05  τc  5.0: P_D MC 0.031 (analytic 0.029, λ 13.3/9.3)  FRR whitened 0.0015  white test 0.998
+K=10 03:00 turn5    σv 0.05  τc 10.0: P_D MC 0.045 (analytic 0.038, λ 14.9/10.0)  FRR whitened 0.0020  white test 0.998
+K=10 03:00 turn5    σv 0.05  τc 30.0: P_D MC 0.195 (analytic 0.199, λ 28.0/17.9)  FRR whitened 0.0010  white test 0.997
+K=10 03:00 turn5    σv 0.005 τc  0.0: P_D MC 1.000 (analytic 1.000, λ 1255.3/32.7)  FRR whitened 0.0020  white test nan
+K=10 03:00 turn5    σv 0.005 τc  2.0: P_D MC 1.000 (analytic 1.000, λ 484.3/12.3)  FRR whitened 0.0015  white test 0.988
+K=10 03:00 turn5    σv 0.005 τc  5.0: P_D MC 1.000 (analytic 1.000, λ 411.2/9.3)  FRR whitened 0.0040  white test 0.999
+K=10 03:00 turn5    σv 0.005 τc 10.0: P_D MC 1.000 (analytic 1.000, λ 498.5/10.0)  FRR whitened 0.0020  white test 1.000
+K=10 03:00 turn5    σv 0.005 τc 30.0: P_D MC 1.000 (analytic 1.000, λ 1027.4/17.9)  FRR whitened 0.0015  white test 1.000
+K=10 15:00 straight σv 0.05  τc  0.0: P_D MC 0.660 (analytic 0.593, λ 45.8/45.8)  FRR whitened 0.0015  white test nan
+K=10 15:00 straight σv 0.05  τc  2.0: P_D MC 0.063 (analytic 0.039, λ 15.0/15.0)  FRR whitened 0.0010  white test 0.963
+K=10 15:00 straight σv 0.05  τc  5.0: P_D MC 0.018 (analytic 0.012, λ 9.0/9.0)  FRR whitened 0.0025  white test 0.997
+K=10 15:00 straight σv 0.05  τc 10.0: P_D MC 0.006 (analytic 0.007, λ 6.9/6.9)  FRR whitened 0.0030  white test 0.999
+K=10 15:00 straight σv 0.05  τc 30.0: P_D MC 0.007 (analytic 0.005, λ 5.5/5.5)  FRR whitened 0.0005  white test 1.000
+K=10 15:00 straight σv 0.005 τc  0.0: P_D MC 0.645 (analytic 0.593, λ 45.8/45.8)  FRR whitened 0.0010  white test nan
+K=10 15:00 straight σv 0.005 τc  2.0: P_D MC 0.047 (analytic 0.039, λ 15.0/15.0)  FRR whitened 0.0020  white test 0.986
+K=10 15:00 straight σv 0.005 τc  5.0: P_D MC 0.015 (analytic 0.012, λ 9.0/9.0)  FRR whitened 0.0015  white test 0.999
+K=10 15:00 straight σv 0.005 τc 10.0: P_D MC 0.009 (analytic 0.007, λ 6.9/6.9)  FRR whitened 0.0010  white test 1.000
+K=10 15:00 straight σv 0.005 τc 30.0: P_D MC 0.007 (analytic 0.005, λ 5.5/5.5)  FRR whitened 0.0005  white test 1.000
+K=10 15:00 turn5    σv 0.05  τc  0.0: P_D MC 0.910 (analytic 0.915, λ 67.3/35.1)  FRR whitened 0.0025  white test nan
+K=10 15:00 turn5    σv 0.05  τc  2.0: P_D MC 0.131 (analytic 0.130, λ 23.8/12.8)  FRR whitened 0.0010  white test 0.969
+K=10 15:00 turn5    σv 0.05  τc  5.0: P_D MC 0.068 (analytic 0.061, λ 17.9/9.8)  FRR whitened 0.0000  white test 0.998
+K=10 15:00 turn5    σv 0.05  τc 10.0: P_D MC 0.075 (analytic 0.078, λ 19.7/10.8)  FRR whitened 0.0010  white test 0.998
+K=10 15:00 turn5    σv 0.05  τc 30.0: P_D MC 0.382 (analytic 0.383, λ 36.7/20.3)  FRR whitened 0.0025  white test 0.997
+K=10 15:00 turn5    σv 0.005 τc  0.0: P_D MC 1.000 (analytic 1.000, λ 3255.6/35.1)  FRR whitened 0.0015  white test nan
+K=10 15:00 turn5    σv 0.005 τc  2.0: P_D MC 1.000 (analytic 1.000, λ 1121.5/12.8)  FRR whitened 0.0010  white test 0.987
+K=10 15:00 turn5    σv 0.005 τc  5.0: P_D MC 1.000 (analytic 1.000, λ 826.1/9.8)  FRR whitened 0.0025  white test 0.999
+K=10 15:00 turn5    σv 0.005 τc 10.0: P_D MC 1.000 (analytic 1.000, λ 896.2/10.8)  FRR whitened 0.0030  white test 1.000
+K=10 15:00 turn5    σv 0.005 τc 30.0: P_D MC 1.000 (analytic 1.000, λ 1660.7/20.3)  FRR whitened 0.0010  white test 1.000
+K=30 03:00 straight σv 0.05  τc  0.0: P_D MC 0.882 (analytic 0.850, λ 60.6/60.6)  FRR whitened 0.0015  white test nan
+K=30 03:00 straight σv 0.05  τc  2.0: P_D MC 0.098 (analytic 0.092, λ 20.9/20.9)  FRR whitened 0.0010  white test 1.000
+K=30 03:00 straight σv 0.05  τc  5.0: P_D MC 0.022 (analytic 0.019, λ 11.3/11.3)  FRR whitened 0.0030  white test 1.000
+K=30 03:00 straight σv 0.05  τc 10.0: P_D MC 0.014 (analytic 0.009, λ 7.5/7.5)  FRR whitened 0.0010  white test 1.000
+K=30 03:00 straight σv 0.05  τc 30.0: P_D MC 0.008 (analytic 0.004, λ 4.7/4.7)  FRR whitened 0.0015  white test 1.000
+K=30 03:00 straight σv 0.005 τc  0.0: P_D MC 0.912 (analytic 0.850, λ 60.7/60.6)  FRR whitened 0.0040  white test nan
+K=30 03:00 straight σv 0.005 τc  2.0: P_D MC 0.148 (analytic 0.092, λ 20.9/20.9)  FRR whitened 0.0010  white test 1.000
+K=30 03:00 straight σv 0.005 τc  5.0: P_D MC 0.022 (analytic 0.019, λ 11.3/11.3)  FRR whitened 0.0015  white test 1.000
+K=30 03:00 straight σv 0.005 τc 10.0: P_D MC 0.012 (analytic 0.009, λ 7.5/7.5)  FRR whitened 0.0020  white test 1.000
+K=30 03:00 straight σv 0.005 τc 30.0: P_D MC 0.010 (analytic 0.004, λ 4.7/4.7)  FRR whitened 0.0030  white test 1.000
+K=30 03:00 turn5    σv 0.05  τc  0.0: P_D MC 1.000 (analytic 1.000, λ 150.2/100.0)  FRR whitened 0.0025  white test nan
+K=30 03:00 turn5    σv 0.05  τc  2.0: P_D MC 0.572 (analytic 0.586, λ 45.5/30.0)  FRR whitened 0.0025  white test 1.000
+K=30 03:00 turn5    σv 0.05  τc  5.0: P_D MC 0.224 (analytic 0.241, λ 30.2/19.5)  FRR whitened 0.0015  white test 1.000
+K=30 03:00 turn5    σv 0.05  τc 10.0: P_D MC 0.290 (analytic 0.302, λ 33.1/21.0)  FRR whitened 0.0010  white test 1.000
+K=30 03:00 turn5    σv 0.05  τc 30.0: P_D MC 0.932 (analytic 0.933, λ 69.9/44.0)  FRR whitened 0.0005  white test 1.000
+K=30 03:00 turn5    σv 0.005 τc  0.0: P_D MC 1.000 (analytic 1.000, λ 5165.7/100.0)  FRR whitened 0.0005  white test nan
+K=30 03:00 turn5    σv 0.005 τc  2.0: P_D MC 1.000 (analytic 1.000, λ 1594.5/30.0)  FRR whitened 0.0010  white test 1.000
+K=30 03:00 turn5    σv 0.005 τc  5.0: P_D MC 1.000 (analytic 1.000, λ 1114.3/19.5)  FRR whitened 0.0020  white test 1.000
+K=30 03:00 turn5    σv 0.005 τc 10.0: P_D MC 1.000 (analytic 1.000, λ 1265.3/21.0)  FRR whitened 0.0020  white test 1.000
+K=30 03:00 turn5    σv 0.005 τc 30.0: P_D MC 1.000 (analytic 1.000, λ 2720.3/44.0)  FRR whitened 0.0015  white test 1.000
+K=30 15:00 straight σv 0.05  τc  0.0: P_D MC 1.000 (analytic 1.000, λ 133.0/133.0)  FRR whitened 0.0020  white test nan
+K=30 15:00 straight σv 0.05  τc  2.0: P_D MC 0.426 (analytic 0.397, λ 37.3/37.3)  FRR whitened 0.0010  white test 0.999
+K=30 15:00 straight σv 0.05  τc  5.0: P_D MC 0.076 (analytic 0.063, λ 18.2/18.2)  FRR whitened 0.0010  white test 1.000
+K=30 15:00 straight σv 0.05  τc 10.0: P_D MC 0.022 (analytic 0.021, λ 11.6/11.6)  FRR whitened 0.0015  white test 1.000
+K=30 15:00 straight σv 0.05  τc 30.0: P_D MC 0.006 (analytic 0.008, λ 7.1/7.1)  FRR whitened 0.0020  white test 1.000
+K=30 15:00 straight σv 0.005 τc  0.0: P_D MC 1.000 (analytic 1.000, λ 133.0/133.0)  FRR whitened 0.0010  white test nan
+K=30 15:00 straight σv 0.005 τc  2.0: P_D MC 0.474 (analytic 0.397, λ 37.3/37.3)  FRR whitened 0.0020  white test 1.000
+K=30 15:00 straight σv 0.005 τc  5.0: P_D MC 0.078 (analytic 0.063, λ 18.2/18.2)  FRR whitened 0.0040  white test 1.000
+K=30 15:00 straight σv 0.005 τc 10.0: P_D MC 0.016 (analytic 0.021, λ 11.6/11.6)  FRR whitened 0.0020  white test 1.000
+K=30 15:00 straight σv 0.005 τc 30.0: P_D MC 0.008 (analytic 0.008, λ 7.1/7.1)  FRR whitened 0.0015  white test 1.000
+K=30 15:00 turn5    σv 0.05  τc  0.0: P_D MC 1.000 (analytic 1.000, λ 204.8/103.8)  FRR whitened 0.0010  white test nan
+K=30 15:00 turn5    σv 0.05  τc  2.0: P_D MC 0.872 (analytic 0.855, λ 61.1/31.4)  FRR whitened 0.0020  white test 1.000
+K=30 15:00 turn5    σv 0.05  τc  5.0: P_D MC 0.492 (analytic 0.476, λ 40.7/21.0)  FRR whitened 0.0000  white test 1.000
+K=30 15:00 turn5    σv 0.05  τc 10.0: P_D MC 0.598 (analytic 0.574, λ 44.9/23.3)  FRR whitened 0.0020  white test 1.000
+K=30 15:00 turn5    σv 0.05  τc 30.0: P_D MC 0.994 (analytic 0.996, λ 95.6/50.0)  FRR whitened 0.0005  white test 1.000
+K=30 15:00 turn5    σv 0.005 τc  0.0: P_D MC 1.000 (analytic 1.000, λ 10249.7/103.8)  FRR whitened 0.0010  white test nan
+K=30 15:00 turn5    σv 0.005 τc  2.0: P_D MC 1.000 (analytic 1.000, λ 3023.2/31.4)  FRR whitened 0.0010  white test 1.000
+K=30 15:00 turn5    σv 0.005 τc  5.0: P_D MC 1.000 (analytic 1.000, λ 2007.0/21.0)  FRR whitened 0.0015  white test 1.000
+K=30 15:00 turn5    σv 0.005 τc 10.0: P_D MC 1.000 (analytic 1.000, λ 2216.8/23.3)  FRR whitened 0.0015  white test 1.000
+K=30 15:00 turn5    σv 0.005 τc 30.0: P_D MC 1.000 (analytic 1.000, λ 4703.1/50.0)  FRR whitened 0.0015  white test 1.000
+mismatch τc  2.0 assumed x0.5: FRR 0.1050-0.1785
+mismatch τc  2.0 assumed x1.0: FRR 0.0005-0.0025
+mismatch τc  2.0 assumed x2.0: FRR 0.0005-0.0040
+mismatch τc  5.0 assumed x0.5: FRR 0.0040-0.0280
+mismatch τc  5.0 assumed x1.0: FRR 0.0010-0.0025
+mismatch τc  5.0 assumed x2.0: FRR 0.0605-0.1205
+mismatch τc 10.0 assumed x0.5: FRR 0.0000-0.0025
+mismatch τc 10.0 assumed x1.0: FRR 0.0000-0.0030
+mismatch τc 10.0 assumed x2.0: FRR 0.2165-0.3150
+mismatch τc 30.0 assumed x0.5: FRR 0.0000-0.0000
+mismatch τc 30.0 assumed x1.0: FRR 0.0000-0.0030
+mismatch τc 30.0 assumed x2.0: FRR 0.3840-0.5415
+wrote results/m6_corr.json
+wrote results/figures/m6_corr.png
+done in 309s

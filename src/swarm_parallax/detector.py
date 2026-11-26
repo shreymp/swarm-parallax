@@ -92,8 +92,16 @@ def _orth_qr(A, rtol=1e-10):
 
 class Detector:
     def __init__(self, geom: Geometry, cfg: NuisanceConfig = NuisanceConfig(), view: DefenderView | None = None,
-                 frr: float = FRR_DEFAULT, basis: bool = True, steps=STEPS, moving_ref: bool = False):
+                 frr: float = FRR_DEFAULT, basis: bool = True, steps=STEPS, moving_ref: bool = False,
+                 tau_c: float = 0.0):
+        """tau_c > 0: the defender assumes first-order Gauss-Markov noise of that correlation time on
+        every pseudorange and range-rate series and runs the test in generalised-least-squares form:
+        each series is filtered along time by W = chol(Sigma)^-1 (Sigma_kl = exp(-|k-l| dt / tau_c)),
+        and the misfit, the nuisance design and the H1 Jacobian are all built in those coordinates,
+        so the statistic is again chi-square under H0 when tau_c is right (paper Sec. 5.4)."""
         self.geom, self.cfg, self.frr = geom, cfg, frr
+        self.tau_c = float(tau_c)
+        self.W = time_whitener(geom.sc.K, geom.sc.dt, self.tau_c)
         self.moving_ref = moving_ref
         sc = geom.sc
         self.K, self.N, self.M, self.S = sc.K, geom.N, geom.M, geom.S
@@ -165,8 +173,31 @@ class Detector:
             Av = np.array(cols_v).T if cols_v else np.zeros((nrv, 0))
         return Ac, Av
 
+    def _tfilter(self, X: np.ndarray) -> np.ndarray:
+        """Apply the time whitener to an observation block (..., n_obs) laid out as (K, N, M)."""
+        if self.W is None:
+            return X
+        lead = X.shape[:-1]
+        Xr = X.reshape(*lead, self.K, self.N * self.M)
+        return np.einsum("kl,...lp->...kp", self.W, Xr).reshape(*lead, self.n_obs)
+
+    def filter_time(self, Y: np.ndarray) -> np.ndarray:
+        """Time-whiten the observation blocks of misfit vector(s) Y (..., L); prior rows untouched."""
+        if self.W is None:
+            return Y
+        Y = np.array(Y, copy=True)
+        Y[..., : self.n_obs] = self._tfilter(Y[..., : self.n_obs])
+        if self.cfg.doppler:
+            Y[..., self.n_c:] = self._tfilter(Y[..., self.n_c:])
+        return Y
+
     def set_projector(self, view: DefenderView):
         Ac, Av = self._design(view)
+        if self.W is not None:
+            Ac = Ac.copy()
+            Ac[: self.n_obs] = self._tfilter(Ac[: self.n_obs].T).T
+            if Av.shape[1]:
+                Av = self._tfilter(Av.T).T
         self.Uc, self.sc_sing = _orth_qr(Ac)
         self.Uv, self.sv_sing = _orth_qr(Av)
         self.view = view
@@ -181,7 +212,7 @@ class Detector:
         if self.cfg.doppler:
             pv = np.einsum("knma,kma->knm", view.e, view.sdot)
             parts.append(((rhodot - pv) / self.sv).reshape(*lead, self.n_obs))
-        return np.concatenate(parts, axis=-1)
+        return self.filter_time(np.concatenate(parts, axis=-1))
 
     def project(self, Y: np.ndarray) -> np.ndarray:
         Y = np.asarray(Y)
@@ -243,6 +274,18 @@ class Detector:
         pj = stats.ncx2.sf(self.thr, self.dof, lam)
         pc = stats.ncx2.sf(self.thr_c, self.dof_c, lam_c)
         return pj, pc, np.maximum(pj, pc)
+
+
+def gauss_markov_corr(K: int, dt: float, tau_c: float) -> np.ndarray:
+    k = np.arange(K)
+    return np.exp(-np.abs(k[:, None] - k[None, :]) * dt / tau_c)
+
+
+def time_whitener(K: int, dt: float, tau_c: float):
+    """W with W Sigma W^T = I for unit-variance first-order Gauss-Markov samples; None if white."""
+    if tau_c <= 0:
+        return None
+    return np.linalg.inv(np.linalg.cholesky(gauss_markov_corr(K, dt, tau_c)))
 
 
 def lambda_required(dof: int, pd: float = 0.5, frr: float = FRR_DEFAULT, split: int = 2) -> float:

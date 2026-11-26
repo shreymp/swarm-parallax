@@ -48,15 +48,22 @@ class P1Source(Source):
     mode "A0": R fixed (GNSS-WASP as published).
     extra_dir (M, 2) rotates each transmitter direction (adaptive attacker), extra_vel (M, 3) adds a
     constant velocity to each transmitter, ref_offset (3,) shifts R from the swarm centre.
+    range_from_centre=True keeps every transmitter at distance d from the true swarm centre (before
+    extra_vel), so that a reference offset cannot buy range; the delays stay exact at R.
     """
 
     def __init__(self, geom: Geometry, d: float = 5000.0, offset=(1000.0, 0.0, 0.0), mode: str = "A1",
-                 R_fixed=None, extra_dir=None, extra_vel=None, ref_offset=None):
+                 R_fixed=None, extra_dir=None, extra_vel=None, ref_offset=None,
+                 range_from_centre: bool = False, offset_rate=None, t_start: float = 0.0):
         self.geom, self.d, self.D, self.mode = geom, float(d), np.asarray(offset, float), mode
         self.R_fixed = None if R_fixed is None else np.asarray(R_fixed, float)
         self.extra_dir = None if extra_dir is None else np.asarray(extra_dir, float)
         self.extra_vel = None if extra_vel is None else np.asarray(extra_vel, float)
         self.ref_offset = np.zeros(3) if ref_offset is None else np.asarray(ref_offset, float)
+        self.range_from_centre = range_from_centre
+        # slow takeover: offset grows as D + offset_rate * max(tau - t_start, 0)
+        self.offset_rate = None if offset_rate is None else np.asarray(offset_rate, float)
+        self.t_start = float(t_start)
         self._tmid = 0.5 * (geom.sc.K - 1) * geom.sc.dt
 
     def reference(self, tau):
@@ -67,15 +74,25 @@ class P1Source(Source):
         R = R + self.ref_offset
         return np.broadcast_to(R, (len(tau), 3)).copy(), np.zeros((len(tau), 3))
 
+    def _D(self, tau):
+        tau = np.atleast_1d(tau).astype(float)
+        D = np.broadcast_to(self.D, (len(tau), 3))
+        if self.offset_rate is not None:
+            D = D + np.maximum(tau - self.t_start, 0.0)[:, None] * self.offset_rate
+        return D
+
     def _tx(self, tau):
         s = self.geom.sat_pos(tau)
         R, _ = self.reference(tau)
-        u = _unit(s - self.D - R[:, None, :])
+        u = _unit(s - self._D(tau)[:, None, :] - R[:, None, :])
         if self.extra_dir is not None:
             a1 = _unit(np.cross(np.array([0.0, 0.0, 1.0]), u))
             a2 = np.cross(u, a1)
             u = _unit(u + self.extra_dir[None, :, 0:1] * a1 + self.extra_dir[None, :, 1:2] * a2)
         T = R[:, None, :] + self.d * u
+        if self.range_from_centre:
+            c = self.geom.centre(np.atleast_1d(tau))[:, None, :]
+            T = c + self.d * _unit(T - c)
         if self.extra_vel is not None:
             T = T + (np.atleast_1d(tau)[:, None, None] - self._tmid) * self.extra_vel[None]
         return T
@@ -85,7 +102,7 @@ class P1Source(Source):
         R, _ = self.reference(tau)
         # delay exact at R: |T - R| + delta = |s - (R + D)|. With extra_vel, |T - R| varies in time.
         T = self._tx(tau)
-        return np.linalg.norm(s - (R + self.D)[:, None, :], axis=-1) - np.linalg.norm(T - R[:, None, :], axis=-1)
+        return np.linalg.norm(s - (R + self._D(tau))[:, None, :], axis=-1) - np.linalg.norm(T - R[:, None, :], axis=-1)
 
     def state(self, tau):
         tau = np.atleast_1d(tau).astype(float)
@@ -94,6 +111,29 @@ class P1Source(Source):
         dl = self._delay(tau)
         dld = (self._delay(tau + H_NUM) - self._delay(tau - H_NUM)) / (2 * H_NUM)
         return T, Td, dl, dld
+
+
+class TakeoverSource(Source):
+    """Slow takeover (paper Sec. 7.6): legitimate signals before t_start (window-relative), then
+    GNSS-WASP transmitters whose offset grows from zero at `rate` (m/s) along `direction`."""
+
+    def __init__(self, geom: Geometry, d: float, t_start: float, rate: float = 1.0,
+                 direction=(1.0, 0.0, 0.0), **p1):
+        self.geom, self.t_start = geom, float(t_start)
+        self.D = np.zeros(3)
+        rate_vec = rate * _unit(np.asarray(direction, float))
+        self.p1 = P1Source(geom, d, offset=(0.0, 0.0, 0.0), offset_rate=rate_vec, t_start=t_start, **p1)
+        self.sat = SatelliteSource(geom)
+
+    def state(self, tau):
+        tau = np.atleast_1d(tau).astype(float)
+        a, b = self.p1.state(tau), self.sat.state(tau)
+        on = tau >= self.t_start
+        out = []
+        for x1, x0 in zip(a, b):
+            sel = on.reshape((-1,) + (1,) * (x1.ndim - 1))
+            out.append(np.where(sel, x1, x0))
+        return tuple(out)
 
 
 class P0Source(Source):
@@ -121,6 +161,31 @@ class P0Source(Source):
         Tp, dlp = self._parts(tau + H_NUM)
         Tm, dlm = self._parts(tau - H_NUM)
         return T, (Tp - Tm) / (2 * H_NUM), dl, (dlp - dlm) / (2 * H_NUM)
+
+
+class P2Source(Source):
+    """Ideal ground-array reproduction (paper Sec. 4.3 and App. "mirror law").
+
+    On the horizontal plane z = z0 (the swarm's mean height) the array reproduces exactly the field
+    the satellites produce at x + D. Above the antennas the field is the target field reflected about
+    that plane, so a drone at x measures |s - D - mirror(x)|, mirror(p) = (p_e, p_n, 2 z0 - p_u).
+    A reflection is an isometry, so this equals |mirror(s - D) - x|: one point source per satellite
+    at the reflected, shifted satellite position, with no extra delay. Range rate follows the same
+    way with the reflected satellite velocity.
+    """
+
+    def __init__(self, geom: Geometry, offset=(1000.0, 0.0, 0.0), z0=None):
+        self.geom, self.D = geom, np.asarray(offset, float)
+        self.z0 = float(geom.centre(0.0)[0, 2]) if z0 is None else float(z0)
+        self.flip = np.array([1.0, 1.0, -1.0])
+
+    def state(self, tau):
+        tau = np.atleast_1d(tau)
+        P = (self.geom.sat_pos(tau) - self.D) * self.flip
+        P[..., 2] += 2 * self.z0
+        Pd = self.geom.sat_vel(tau) * self.flip
+        z = np.zeros(P.shape[:2])
+        return P, Pd, z, z
 
 
 class P3Source(Source):

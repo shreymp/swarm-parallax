@@ -46,8 +46,11 @@ def _pairs(N):
 
 class Simulator:
     def __init__(self, geom: Geometry, det: Detector, src: Source, baselines: bool = True,
-                 sat_offsets: bool = False):
+                 sat_offsets: bool = False, tau_c: float = 0.0):
+        """tau_c > 0: the true pseudorange and range-rate noise is first-order Gauss-Markov with that
+        correlation time (stationary, same marginal sigma). The detector may assume another tau_c."""
         self.geom, self.det, self.src = geom, det, src
+        self.tau_c = float(tau_c)
         # sat_offsets: add random per-epoch satellite delays/frequency offsets (the swarm test
         # projects them out exactly; legitimate broadcast clocks are corrected, so off by default)
         self.sat_offsets = sat_offsets
@@ -94,13 +97,31 @@ class Simulator:
         base = {k: np.concatenate([o.base[k] for o in outs]) for k in outs[0].base}
         return TrialSet(T, Tc, al, base)
 
-    def _chunk(self, n, rng, noisy_fixes=False) -> TrialSet:
+    def _noise(self, rng, shape):
+        w = rng.standard_normal(shape)
+        if self.tau_c <= 0:
+            return w
+        phi = np.exp(-self.geom.sc.dt / self.tau_c)
+        out = np.empty_like(w)
+        out[:, 0] = w[:, 0]
+        a = np.sqrt(1 - phi ** 2)
+        for k in range(1, shape[1]):
+            out[:, k] = phi * out[:, k - 1] + a * w[:, k]
+        return out
+
+    def run_with_noise(self, noise: dict, rng: np.random.Generator) -> TrialSet:
+        """Score windows whose white noise, lags and shape errors are given (eps, epsd: (n, K, N, M);
+        lag: (n, N); X: (n, N, 3)), e.g. slices of one continuous stream shared by overlapping
+        sliding windows. Clocks are still drawn here (they are projected out exactly)."""
+        return self._chunk(noise["eps"].shape[0], rng, noise=noise)
+
+    def _chunk(self, n, rng, noisy_fixes=False, noise=None) -> TrialSet:
         g, d2, nf, view = self.geom, self.d2, self.nf, self.view
         sc = g.sc
         K, N, M, S = sc.K, g.N, g.M, g.S
         sr, sv, sX = sc.sigma_rho, sc.sigma_v, sc.sigma_X
-        eps = rng.standard_normal((n, K, N, M)) * sr
-        epsd = rng.standard_normal((n, K, N, M)) * sv
+        eps = self._noise(rng, (n, K, N, M)) * sr
+        epsd = self._noise(rng, (n, K, N, M)) * sv
         b = rng.uniform(-3e5, 3e5, (n, K, N, S))
         bd = rng.uniform(-300, 300, (n, K, N, S))
         so = 1.0 if self.sat_offsets else 0.0
@@ -108,6 +129,8 @@ class Simulator:
         f = so * rng.uniform(-30.0, 30.0, (n, K, M))
         lag = rng.uniform(0, sc.lag_max, (n, N))
         X = rng.standard_normal((n, N, 3)) * sX
+        if noise is not None:
+            eps, epsd, lag, X = noise["eps"], noise["epsd"], noise["lag"], noise["X"]
         rho = nf.rho + b[..., g.sys_idx] + dl[:, :, None, :] + eps
         rhodot = nf.rhodot + bd[..., g.sys_idx] + f[:, :, None, :] + lag[:, None, :, None] * nf.z + epsd
         # defender positions: erroneous UWB shape at the noise-free fix centroid
@@ -125,7 +148,7 @@ class Simulator:
             e = w / rng_[..., None]
             pv = np.einsum("iknma,kma->iknm", e, self.sdot)
             parts.append(((rhodot - pv) / sv).reshape(n, -1))
-        Y = np.concatenate(parts, axis=1)
+        Y = d2.filter_time(np.concatenate(parts, axis=1))
         R = d2.project(Y)
         T, Tc = d2.scores(R)
         al = (T > d2.thr) | (Tc > d2.thr_c)

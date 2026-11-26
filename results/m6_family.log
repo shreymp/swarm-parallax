@@ -1,0 +1,11 @@
+P0 single transmitter, 5 km        P_D MC min 1.000 / 1.000 (analytic 1.000 / 1.000; lam_min 2.33e+06)  max dist change 1.27e+02 m   paper 1.00 / 1.00
+P1 GNSS-WASP, 5 km                 P_D MC min 0.187 / 0.659 (analytic 0.146 / 0.593; lam_min 24.9)  max dist change 4.24e-01 m   paper (Table S2)
+P2 ground array, heights ±1 m      P_D MC min 1.000 / 1.000 (analytic 1.000 / 1.000; lam_min 197)  max dist change 9.89e-09 m   paper 1.00 / 1.00
+P2 ground array, heights ±0.3 m    P_D MC min 0.095 / 0.019 (analytic 0.075 / 0.015; lam_min 17.6)  max dist change 1.21e-08 m   paper 0.08 / 0.02
+P2 ground array, flat              P_D MC min 0.001 / 0.001 (analytic 0.001 / 0.001; lam_min 1.85e-23)  max dist change 1.56e-13 m   paper 0.00
+P3 exact shift                     P_D MC min 0.000 / 0.002 (analytic 0.001 / 0.001; lam_min 2.72e-23)  max dist change 1.56e-13 m   paper 0.00
+03:00 P2 worst-case P_D vs spread {0.0: 0.001, 0.1: 0.002, 0.2: 0.011, 0.3: 0.075, 0.4: 0.332, 0.5: 0.752, 0.6: 0.969, 0.7: 0.999, 0.8: 1.0, 1.0: 1.0, 1.25: 1.0, 1.5: 1.0}
+15:00 P2 worst-case P_D vs spread {0.0: 0.001, 0.1: 0.001, 0.2: 0.004, 0.3: 0.015, 0.4: 0.059, 0.5: 0.192, 0.6: 0.457, 0.7: 0.759, 0.8: 0.94, 1.0: 1.0, 1.25: 1.0, 1.5: 1.0}
+wrote results/m6_family.json
+wrote results/figures/m6_p2_spread.png
+done in 67s
