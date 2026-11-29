@@ -102,7 +102,7 @@ def figure(rows):
     axes[0, 0].legend(frameon=False, loc="center right", fontsize=8)
     fig.tight_layout()
     fig.savefig(FIGS / "m6_corr.png", dpi=200)
-    print("wrote", FIGS / "m6_corr.png")
+    print("wrote results/figures/m6_corr.png")
 
 
 def main():

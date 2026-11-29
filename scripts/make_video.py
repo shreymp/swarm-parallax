@@ -86,7 +86,7 @@ def precompute():
         sat_az=np.arctan2(s[:, 0], s[:, 1]), sat_el=np.arctan2(s[:, 2], np.hypot(s[:, 0], s[:, 1])),
         svs=np.array(g.svs), q=g.q_body, thr=det.thr, dof=det.dof, sigma_rho=g.sc.sigma_rho,
         curve_d=curve_d, curve_straight=curves["straight"], curve_turn=curves["turn"])
-    print("wrote", NPZ)
+    print("wrote", NPZ.relative_to(ROOT))
 
 
 def summary_numbers():
@@ -94,14 +94,27 @@ def summary_numbers():
     ad = json.loads((R / "m6_adaptive.json").read_text())
     to = json.loads((R / "m6_takeover.json").read_text())
     co = json.loads((R / "m6_corr.json").read_text())
-    worst = min(v["dstar_factor"] for v in ad.values())
+    worst = {n: min(v["dstar_factor"] for k, v in ad.items() if k.startswith(f"{n} drones")) for n in (4, 16)}
     t5 = to["results"]["straight, 0.05, 5 km"]["joint"]
     det_all = min(v["joint"]["detected"] for v in to["results"].values())
-    straight = [r["pd_mc"] for r in co["rows"] if r["K"] == 10 and r["manoeuvre"] == "straight" and r["tau_c"] >= 2]
+
+    def straight_max(K, tau_min):
+        return max(r["pd_mc"] for r in co["rows"]
+                   if r["K"] == K and r["manoeuvre"] == "straight" and r["tau_c"] >= tau_min)
+
     turnp = [r["pd_mc"] for r in co["rows"] if r["manoeuvre"] == "turn5" and r["sigma_v"] == 0.005 and r["tau_c"] > 0]
-    return dict(adaptive_pct=100 * (1 - worst), n_runs=to["n_runs"], detected=det_all,
-                med5=t5["median_delay"], p90_5=t5["p90_delay"], corr_straight_max=max(straight),
-                corr_turn_min=min(turnp))
+    return dict(adaptive_pct={n: 100 * (1 - f) for n, f in worst.items()}, n_runs=to["n_runs"], detected=det_all,
+                n_cond=len(to["results"]), med5=t5["median_delay"], p90_5=t5["p90_delay"],
+                corr10=straight_max(10, 2), corr30=straight_max(30, 5), corr_turn_min=min(turnp))
+
+
+def turn_ordinary_pd():
+    """P_D at D_MID turning with ordinary Doppler, so the turn and the Doppler are not confounded."""
+    from swarm_parallax.demo import setup
+    from swarm_parallax.experiment import analytic
+    from swarm_parallax.sources import P1Source
+    g, det = setup(EPOCH, CONST, TURN[0], STRAIGHT[1])
+    return analytic(det, g, P1Source(g, D_MID * 1e3))["pd_comb"]
 
 
 def render():
@@ -118,6 +131,7 @@ def render():
     d, name, turn = Z["d"], Z["name"], Z["turn"]
     thr, dof, q = float(Z["thr"]), int(Z["dof"]), Z["q"]
     S = summary_numbers()
+    pd_turn_ord = turn_ordinary_pd()
     BLUE, ORANGE, GREEN = SERIES[0], SERIES[1], SERIES[2]
     div = LinearSegmentedColormap.from_list("div", [BLUE, "#e9e8e2", SERIES[4]])
     W, H = 1920, 1080
@@ -144,13 +158,14 @@ def render():
                     f"At {d[i50]:.1f} km the swarm catches half of all 10-second windows." if k >= i50
                     else "The misfit grows and the alarm rate starts to climb.")
         if nm in ("sweep", "hold1"):
-            return (f"By {d[i99]:.1f} km every window alarms. The leftover misfit is a 'bowl' across the swarm,",
-                    f"tens of cm, far above the {Z['sigma_rho'] * 100:.0f} cm noise once 10 s × 8 satellites × 16 drones add up.")
+            return (f"Inside {d[i99]:.1f} km the detection probability is at least 0.99. The misfit is a 'bowl' across the swarm:",
+                    f"{np.abs(Z['bowl'][i99]).max() * 100:.0f} cm at most there, below the {Z['sigma_rho'] * 100:.0f} cm noise "
+                    "of one measurement, but clear once 10 s × 8 satellites × 16 drones combine.")
         if nm in ("back", "hold5"):
             return ("Back at 5 km, flying straight with ordinary Doppler:",
-                    f"P_D = {pd[k5]:.2f}. Roughly a coin flip per window.")
-        return ("Now the swarm turns at 5°/s and uses precise Doppler (0.005 m/s).",
-                f"The changing geometry exposes the transmitters: P_D at 5 km = {pd[kt]:.2f}.")
+                    f"P_D = {pd[k5]:.2f}, only a little better than a coin flip per window.")
+        return (f"Turning at 5°/s raises P_D at 5 km from {pd[k5]:.2f} to {pd_turn_ord:.2f} with the same ordinary Doppler (0.05 m/s).",
+                f"Adding precise Doppler (0.005 m/s), shown here, takes it to {pd[kt]:.2f}.")
 
     # ---- dashboard figure ---------------------------------------------------------------------
     fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
@@ -289,23 +304,29 @@ def render():
                   "leaves parallax. An independent reproduction of Park & Yoo, arXiv 2611.26023."],
                  kicker="swarm-parallax")
     cards = [
-        card("Smarter placement barely helps",
-             ["An attacker who knows the detector and optimises all 8 transmitters",
-              f"(direction, velocity, aim point) shortens the safe distance by at most {S['adaptive_pct']:.0f}%."],
+        card("Smarter placement helps only a little",
+             ["An attacker who knows the detector optimises all 8 transmitters, held at 5 km.",
+              f"The safe distance shrinks by at most {S['adaptive_pct'][16]:.0f}% against 16 drones"
+              f" and {S['adaptive_pct'][4]:.0f}% against 4.",
+              "Bounds that let the transmitters drift past 5 km allow more."],
              kicker="The attacker strikes back · 1/3"),
         card("A slow takeover is still caught",
-             [f"Dragging the swarm away at 1 m/s: alarmed in {S['detected'] * S['n_runs']:.0f} of {S['n_runs']} runs.",
+             [f"Dragging the swarm away at 1 m/s: caught within 59 s in {S['detected'] * S['n_runs']:.0f} of "
+              f"{S['n_runs']} runs,", f"in each of {S['n_cond']} conditions (white noise).",
               f"Straight flight, 5 km: median delay {S['med5']:.1f} s, 90% within {S['p90_5']:.1f} s."],
              kicker="The attacker strikes back · 2/3"),
         card("The real weakness: correlated noise",
-             ["When measurement errors drift slowly (multipath), an honest test must widen its",
-              f"tolerance. Straight flight then detects ≤ {S['corr_straight_max'] * 100:.0f}% of windows;",
-              f"turning with precise Doppler still detects ≥ {S['corr_turn_min'] * 100:.0f}%."],
+             ["When measurement errors drift slowly, the test must account for it. At 5 km, straight flight then",
+              f"detects at most {S['corr10'] * 100:.0f}% of 10 s windows (correlation time ≥ 2 s)"
+              f" and {S['corr30'] * 100:.0f}% of 30 s windows (≥ 5 s).",
+              "Turning at 5°/s with precise Doppler still detected "
+              + ("every simulated window." if S["corr_turn_min"] == 1 else f"at least {S['corr_turn_min']:.1%} of windows.")],
              kicker="The attacker strikes back · 3/3"),
     ]
     end = card("Fly turns. Measure Doppler well.",
-               ["Parallax gives the spoofer away whenever the swarm's geometry changes.",
-                "Code, data and full write-up: swarm-parallax/REPRODUCTION.md"],
+               ["At 5 km, turning with precise Doppler was the one case that held up",
+                "even under correlated noise.",
+                "Code and full write-up: REPRODUCTION.md in the swarm-parallax repo."],
                kicker="Takeaway")
 
     # ---- encode -----------------------------------------------------------------------------------
@@ -346,7 +367,7 @@ def render():
     for k in (0, i50, i99, kt + n(2)):
         draw_dash(k)
         fig.savefig(OUT / f"still_{k:04d}.png", dpi=50)
-    print("wrote", MP4, f"{MP4.stat().st_size / 1e6:.1f} MB")
+    print("wrote", MP4.relative_to(ROOT), f"{MP4.stat().st_size / 1e6:.1f} MB")
 
 
 if __name__ == "__main__":

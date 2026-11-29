@@ -110,7 +110,7 @@ def figure(sweep):
     ax.legend(frameon=False, loc="lower right")
     fig.tight_layout()
     fig.savefig(FIGS / "m6_p2_spread.png", dpi=200)
-    print("wrote", FIGS / "m6_p2_spread.png")
+    print("wrote results/figures/m6_p2_spread.png")
 
 
 def main():
