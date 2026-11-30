@@ -1,5 +1,5 @@
 """Table 3 turn rows with the H1 family referenced to the planned swarm-centre trajectory
-(extension; the pre-registered default uses a fixed reference point). Closed-form d* from lambda at
+(extension; the default uses a fixed reference point). Closed-form d* from lambda at
 5 km (agrees with the interpolated value to <1%, see m3_analytic)."""
 import numpy as np
 from common import save_json, scenario

@@ -1,6 +1,6 @@
 """Scenario configuration and swarm/satellite geometry.
 
-Pre-registered choices the paper leaves open (see REPRODUCTION.md):
+Choices the paper leaves open (see REPRODUCTION.md, which also says when they were made):
   * heading: north at window start;
   * height pattern: drone at grid (row r, col c) sits at [-3, 0, +3][(r + c) % 3] m, re-centred;
   * turn: coordinated turn (centre on an arc of radius V/omega, formation yawing with it), left/CCW;

@@ -157,7 +157,7 @@ Yes, under the [MIT license](LICENSE). The paper and orbit data keep their own t
 
 ## Validation and results
 
-Milestones M1–M6 of the [plan](PLAN.md) are done. [REPRODUCTION.md](REPRODUCTION.md) has the full comparison and the choices fixed beforehand. Pairs are 03:00 / 15:00 UTC unless the row says otherwise.
+Milestones M1–M6 of the [plan](PLAN.md) are done. [REPRODUCTION.md](REPRODUCTION.md) has the full comparison, the modelling choices, and which of them were made after seeing results. Pairs are 03:00 / 15:00 UTC unless the row says otherwise.
 
 | Check | Ours | Paper |
 |---|---|---|

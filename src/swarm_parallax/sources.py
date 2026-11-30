@@ -216,7 +216,7 @@ class ParamSource(Source):
 
     def __init__(self, geom: Geometry, theta=None, g_ref=None, moving_ref: bool = False):
         """moving_ref=True references the family to the planned swarm-centre trajectory g(t)
-        instead of a fixed point (an extension, not the pre-registered default)."""
+        instead of a fixed point (an extension, not the default)."""
         self.geom = geom
         self.moving_ref = moving_ref
         M = geom.M

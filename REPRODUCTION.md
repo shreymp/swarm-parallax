@@ -2,9 +2,23 @@
 
 This file compares our numbers with the paper's, condition by condition, and lists every place where we had to choose something the paper leaves open. Paper numbers come from the LaTeX source (`data/paper/src/main.tex`, fetched by `scripts/fetch_data.py`).
 
-## 1. Pre-registered modelling choices
+## 1. Modelling choices
 
-These were fixed before comparing any detection number with the paper. They live in `src/swarm_parallax/scenario.py`. Sensitivity to them is checked in §4.
+This was not a pre-registered study, and earlier versions of this file were wrong to use that word. What can be said:
+- We had read the paper in full, including its results, before choosing anything.
+- The main choices were written into the code (`scenario.py`, `sources.py`, `detector.py`) before the first run that put our numbers next to the paper's. This table was written just after that run.
+- Git can't confirm that order. M1–M5 were first committed together, after the comparisons. The published history was also rewritten before and shortly after release, to place it on GitHub's initial commit (dated 29 November, so later than the commits above it), edit commit messages, and remove local paths from logs.
+
+Some choices were made or changed **after** seeing results, and should be read that way:
+
+| Later change | What prompted it |
+|---|---|
+| Moving-reference basis (M3) | The fixed reference lost evidence over 60 s turns, against the paper's Table 3. Both are reported; the fixed one stays the default |
+| Windowed RAIM, B2w (M4) | Per-epoch RAIM was far weaker than the paper's. Both are reported |
+| Doppler-trace test limit (M1) | Loosened from the paper's 1e-5 m/s to 1e-4 m/s after we measured 3e-5 m/s |
+| Adaptive attacker: objective, search method and range-fixed box (M6) | See M6 |
+
+From here on, choices are committed before the comparison they affect.
 
 | Open point | Our choice |
 |---|---|
@@ -117,7 +131,7 @@ With **GPS+Galileo** (all satellites above 15°), straight flight at 5 km gives 
 
 Values after an arrow (→) use the **moving-reference H1 basis** (`Detector(..., moving_ref=True)`, `experiments/m3_dstar_movingref.py`).
 
-**Long turning windows.** With the pre-registered fixed-point H1 reference, the 60 s, 5°/s, ordinary-Doppler row barely improved on 30 s (9.8 against 9.5 km). λ_code even *fell* from 100 to 87. The basis was losing evidence, not the data. During a 60 s coordinated turn the swarm circles about 300° on a 115 m radius, so a near source fixed in space swings by about 1.3° as seen from the swarm, and the 8-parameter polynomial family can't follow it. A GNSS-WASP A1 transmitter flies along and doesn't swing. Referencing the H1 family to the planned swarm-centre trajectory leaves every 10 s and straight-flight number unchanged, raises 60 s turning λ from 160 to 312 (joint) and from 87 to 207 (pseudorange), and brings the row to 13.7 / 15.8 km against the paper's 14.2 / 15.0. We keep the fixed reference as the pre-registered default and report both. We'd recommend the moving reference for windows longer than about 20 s in a turn.
+**Long turning windows.** With the default fixed-point H1 reference, the 60 s, 5°/s, ordinary-Doppler row barely improved on 30 s (9.8 against 9.5 km). λ_code even *fell* from 100 to 87. The basis was losing evidence, not the data. During a 60 s coordinated turn the swarm circles about 300° on a 115 m radius, so a near source fixed in space swings by about 1.3° as seen from the swarm, and the 8-parameter polynomial family can't follow it. A GNSS-WASP A1 transmitter flies along and doesn't swing. Referencing the H1 family to the planned swarm-centre trajectory leaves every 10 s and straight-flight number unchanged, raises 60 s turning λ from 160 to 312 (joint) and from 87 to 207 (pseudorange), and brings the row to 13.7 / 15.8 km against the paper's 14.2 / 15.0. We keep the fixed reference as the default and report both. We'd recommend the moving reference for windows longer than about 20 s in a turn.
 
 Elsewhere the agreement is within 0–15%. The largest gaps (10 s straight, 3.9 against 3.4 km; 10°/s turn, 60.4 against 67.4 km) go in both directions, consistent with the paper interpolating d* from Monte Carlo P_D points carrying ±0.03 standard errors. The paper's own closed form for the first case is 4.0 km, the same as ours at its λ_req.
 
@@ -209,7 +223,7 @@ These confirm the paper's design rules. d* scales as the swarm width squared (45
 
 The attacker knows the detector. At d = 5 km it chooses every transmitter's direction (±0.2 rad from the GNSS-WASP direction), a constant extra velocity (±20 m/s) and the offset of R (±200 m per axis). The spoof stays exact at R, so the capture is unchanged.
 
-Pre-registered before comparing with the paper:
+These choices were not blind. The objective was written after reading the paper's table. The first search, a Gauss–Newton one, overshot and was replaced. The range-fixed box became our primary reading after the first run gained mainly by moving the transmitters farther away.
 - **Objective:** λ/λ_req + λc/λ_req,c, both tests normalized by what each needs for P_D = 0.5. The paper says "minimize both noncentralities". Its own 4-drone turn row has a pseudorange ratio above 1, so it didn't minimize the two separately either.
 - **Search:** bounded nonlinear least squares (trust-region reflective) with a finite-difference Jacobian. Steps are 1e-4 rad, 0.01 m/s and 0.1 m; changing them tenfold moves the Jacobian by 4e-5. It starts from the GNSS-WASP placement and from four random points in the box.
 - **Linearity check:** the box minimum of the model linearized at GNSS-WASP. That is a convex bounded least-squares problem, so its solution is the global minimum of the linear model.

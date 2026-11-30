@@ -9,7 +9,7 @@ Read literally, "d" is measured from R, so a reference offset lets the transmitt
 d + 350 m from the swarm, which is just a larger d. range_from_centre=True closes that: every
 transmitter stays at d from the swarm centre (at mid-window, before extra velocity).
 
-Objective (pre-registered): lam / lam_req + lam_c / lam_req_c, i.e. both tests' noncentralities,
+Objective: lam / lam_req + lam_c / lam_req_c, i.e. both tests' noncentralities,
 each normalised by what it needs for P_D = 0.5 at FRR/2. It is a sum of squares of the stacked
 vector w = [Q^T r / sqrt(lam_req); Qc^T r_c / sqrt(lam_req_c)], so the search is bounded nonlinear
 least squares (trust-region reflective) with a forward-difference Jacobian, from the GNSS-WASP
