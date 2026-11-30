@@ -19,10 +19,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: data/ephemeris
-          key: ephemeris-${{ hashFiles('scripts/fetch_data.py') }}
       - run: python -m pip install -e ".[demo,dev]"
-      - run: python scripts/fetch_data.py --ephemeris-only
-      - run: python -m pytest -q
+      - name: Maths, on synthetic skies
+        run: python -m pytest -q -m "not paper"
+      - name: The paper's numbers, on the bundled orbit file
+        run: python -m pytest -q -m paper

@@ -3,10 +3,9 @@
 ## Requirements
 
 - Python 3.12 or newer. The recorded results were produced with Python 3.14 on an Apple-silicon Mac.
-- Internet access once, for the 1.3 MB ephemeris file.
 - No GPU, radio hardware or compiler.
 
-Use an editable install (`-e`). The code looks for `data/` in the checkout, and a non-editable install won't find it.
+The orbit file for 2026-10-01 ships with the package, so nothing else needs downloading.
 
 ## Install with uv
 
@@ -32,16 +31,23 @@ python3 -m venv .venv
 | `dev` | pytest |
 | `video` | `imageio-ffmpeg`, which bundles ffmpeg, for `scripts/make_video.py` |
 
-## Data and tests
+## Tests
 
 ```bash
-.venv/bin/python scripts/fetch_data.py --ephemeris-only
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q                  # everything, about 13 s
+.venv/bin/python -m pytest -q -m "not paper"   # maths, on synthetic skies
+.venv/bin/python -m pytest -q -m paper         # the paper's numbers, on the bundled orbit file
 ```
 
-Without `--ephemeris-only`, the script also fetches the paper's PDF and LaTeX source from arXiv, which are useful only for checking numbers. See [data sources](DATA_SOURCES.md).
+The maths group runs on made-up constellations (`tests/synthetic_sky.py`), so it doesn't depend on any particular day. The paper group is tied to the bundled file.
 
-The 21 tests take about 7 seconds on that Mac.
+## Other dates
+
+```bash
+.venv/bin/python scripts/fetch_data.py --date 2026-10-02
+```
+
+This saves that day's file under `data/`. [API.md](API.md) shows how to use it. `--paper` fetches the paper's PDF and LaTeX source, which are useful only for checking numbers.
 
 ## Reproducing the results
 

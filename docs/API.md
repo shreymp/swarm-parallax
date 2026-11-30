@@ -36,7 +36,15 @@ print(runs.alarm.mean())                               # about 0.64
 | `altitude`, `speed`, `heading_deg`, `turn_rate_deg` | 80, 10, 0, 0 | Flight (a positive turn is left) |
 | `sigma_rho`, `sigma_v`, `sigma_X`, `lag_max` | 0.3, 0.05, 0.1, 0.01 | Noise, formation error, lag |
 
-The bundled fetch covers 2026-10-01 only.
+The bundled orbit file covers 2026-10-01. For another day, fetch its file and pass it in:
+
+```python
+from swarm_parallax.scenario import load_ephemeris
+eph = load_ephemeris("data/ephemeris/BRDC00IGS_R_20262750000_01D_MN.rnx.gz")
+geom = Geometry(Scenario(t0_utc=datetime(2026, 10, 2, 15)), eph)
+```
+
+GPS time is taken as UTC + 18 s, which holds for dates from 2017 until the next leap second.
 
 ## Sources
 

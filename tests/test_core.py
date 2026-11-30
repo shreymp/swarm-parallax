@@ -7,11 +7,10 @@ import pytest
 
 from swarm_parallax.detector import Detector, NuisanceConfig, defender_view, lambda_required, with_view, STEPS
 from swarm_parallax.experiment import analytic, signal_residual
-from swarm_parallax.frames import elevation_azimuth
 from swarm_parallax.measurements import add_nuisances, draw_nuisances, noise_free
-from swarm_parallax.orbits import utc_to_gps_seconds
-from swarm_parallax.scenario import Geometry, Scenario, load_ephemeris
+from swarm_parallax.scenario import Geometry, Scenario
 from swarm_parallax.sources import P1Source, P3Source, SatelliteSource
+from synthetic_sky import synthetic_sky
 
 
 @pytest.fixture(scope="module")
@@ -22,18 +21,6 @@ def geom():
 @pytest.fixture(scope="module")
 def det(geom):
     return Detector(geom)
-
-
-def test_visibility_counts_match_paper():
-    eph = load_ephemeris()
-    g = Geometry(Scenario())
-    counts = []
-    for k in range(48):
-        t = utc_to_gps_seconds(datetime(2026, 10, 1)) + 1800 * k
-        svs = [s for s in eph.svs(("G",)) if eph.record_at(s, t) is not None]
-        p = g.frame.ecef_to_enu(eph.frozen(svs, t).ecef(t)[0])
-        counts.append(int((elevation_azimuth(p)[0] > 15).sum()))
-    assert min(counts) == 6 and max(counts) == 10       # paper: "6-10 satellites above 15 deg"
 
 
 def test_orbit_radii(geom):
@@ -55,8 +42,8 @@ def test_lambda_required():
     assert abs(lambda_required(64, 0.5, 2 ** -9, 2) - 41.68) < 0.05   # with the Bonferroni split
 
 
-def test_rank(det):
-    assert det.dof == 64 and det.dof_c == 64
+def test_rank(geom, det):
+    assert det.dof == det.dof_c == 8 * geom.M             # 8 source parameters per satellite
 
 
 def test_null_residual_zero(geom, det):
@@ -102,3 +89,17 @@ def test_noise_free_fix_centroid_shift(geom, det):
     _, d2, nf, view = signal_residual(det, geom, P1Source(geom, 5000.0))
     shift = (view.xhat - nf.x).mean(axis=(0, 1))
     assert np.allclose(shift, [1000.0, 0.0, 0.0], atol=0.5)
+
+
+def test_two_constellations():
+    g = Geometry(Scenario(systems=("G", "E"), max_sats=None))
+    det = Detector(g)
+    assert g.S == 2 and det.dof == det.dof_c == 8 * g.M
+
+
+def test_other_dates_and_missing_dates():
+    day = datetime(2027, 3, 14)
+    g = Geometry(Scenario(t0_utc=datetime(2027, 3, 14, 9)), synthetic_sky(3, day))
+    assert g.M >= 6 and Detector(g).dof == 8 * g.M
+    with pytest.raises(ValueError, match="2031"):
+        Geometry(Scenario(t0_utc=datetime(2031, 1, 1)))

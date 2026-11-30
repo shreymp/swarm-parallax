@@ -61,22 +61,21 @@ The attack leaves a clue. Real satellites are about 20,000 km away, so their sig
 | **Analytic and Monte Carlo** | Closed-form detection probability and evasion distance, checked against simulated windows. |
 | **Correlated noise** | Gauss–Markov noise and a whitened version of the test. |
 | **Interactive demo** | A notebook where you move the spoofer and watch the test respond. |
-| **Reproducibility** | Seeded scripts, saved JSON, hash-checked downloads, tests, and a log of every disagreement with the paper. |
+| **Reproducibility** | Seeded scripts, saved JSON, a bundled orbit file, tests on real and synthetic skies, and a log of every disagreement with the paper. |
 
 ## Quickstart
 
-You need Python 3.12 or newer. The commands are for Linux and macOS. The package isn't on PyPI, and it needs an editable install from a checkout.
+You need Python 3.12 or newer. The commands are for Linux and macOS. The package isn't on PyPI.
 
 ```bash
 git clone https://github.com/shreymp/swarm-parallax.git
 cd swarm-parallax
 python3 -m venv .venv
 .venv/bin/python -m pip install -e ".[demo,dev]"
-.venv/bin/python scripts/fetch_data.py --ephemeris-only
 .venv/bin/python -m pytest -q
 ```
 
-The fetch downloads one 1.3 MB orbit file and checks its SHA-256. See [Setup](docs/SETUP.md) for uv and for every experiment.
+No download is needed: the 1.3 MB orbit file is in the repo. See [Setup](docs/SETUP.md) for uv and for every experiment.
 
 ### Option A: use the interactive notebook
 
@@ -146,11 +145,11 @@ Correlated noise in straight flight, exact common shifts, a flat swarm facing an
 
 ### Can it run offline?
 
-Yes, after the orbit file is downloaded.
+Yes, once installed.
 
 ### Can I use another date, site or swarm?
 
-Site and swarm, yes, through `Scenario`. Another date needs another ephemeris file; the fetch script covers only 2026-10-01.
+Yes. Site and swarm are set in `Scenario`. For another date, run `scripts/fetch_data.py --date YYYY-MM-DD` and pass the file to `Geometry`; see the [Python interface](docs/API.md).
 
 ### Is it free and open source?
 
@@ -196,7 +195,7 @@ Agreement here means two implementations of one model agree. It is not evidence 
 
 ## Performance
 
-Simulating one scenario change in the demo took about 0.14 s, and the 21 tests about 7 s, on an Apple-silicon Mac. These are single timings. See [Performance](docs/PERFORMANCE.md).
+Simulating one scenario change in the demo took about 0.14 s, and the 51 tests about 13 s, on an Apple-silicon Mac. These are single timings. See [Performance](docs/PERFORMANCE.md).
 
 ## Key figures
 

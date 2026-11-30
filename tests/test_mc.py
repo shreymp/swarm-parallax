@@ -36,7 +36,7 @@ def test_noisy_fixes_do_not_matter(setup):
 def test_moving_ref_null_and_rank():
     g = Geometry(Scenario(turn_rate_deg=5.0, sigma_v=0.05, K=30))
     det = Detector(g, moving_ref=True)
-    assert det.dof == 64 and det.dof_c == 64
+    assert det.dof == det.dof_c == 8 * g.M
     null = Simulator(g, det, SatelliteSource(g), baselines=False, sat_offsets=True).run(4000, np.random.default_rng(9))
     assert stats.kstest(null.T, stats.chi2(det.dof).cdf).pvalue > 1e-3
     assert stats.kstest(null.Tc, stats.chi2(det.dof_c).cdf).pvalue > 1e-3

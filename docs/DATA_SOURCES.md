@@ -1,14 +1,12 @@
 # Data sources and provenance
 
-`scripts/fetch_data.py` downloads each file and deletes it if its SHA-256 doesn't match. Downloads go into `data/`, which is git-ignored. Nothing downloaded is executed, and the LaTeX archive is checked for unsafe paths before extraction.
-
 | File | Source | Needed for | In this repo? |
 |---|---|---|---|
-| `BRDC00IGS_R_20262740000_01D_MN.rnx.gz`, 1.3 MB | IGS merged broadcast navigation file for 2026-10-01, from [BKG's IGS mirror](https://igs.bkg.bund.de/) | All simulations and tests | No |
-| `2611.26023v1.pdf` | [arXiv](https://arxiv.org/abs/2611.26023) | Reading only | No |
-| `arXiv-2611.26023v1.tar.gz` | arXiv LaTeX source | Checking paper numbers | No |
+| `BRDC00IGS_R_20262740000_01D_MN.rnx.gz`, 1.3 MB | IGS merged broadcast navigation file for 2026-10-01, from [BKG's IGS mirror](https://igs.bkg.bund.de/) | All recorded results | Yes, unmodified, in `src/swarm_parallax/data/` |
+| Another day's BRDC file | The same mirror, through `scripts/fetch_data.py --date` | Other dates | No |
+| `2611.26023v1.pdf` and LaTeX source | [arXiv](https://arxiv.org/abs/2611.26023), through `--paper` | Checking paper numbers | No |
 
-Hashes are in the script.
+A test checks the bundled file's SHA-256, and the paper's hashes are pinned in the script. Another day's file can't be pinned in advance: the script checks that it holds GPS records for that day and prints its hash. Nothing downloaded is executed, and the LaTeX archive is checked for unsafe paths before extraction.
 
 ## Processing
 
@@ -18,6 +16,8 @@ Hashes are in the script.
 
 ## Rights
 
-The MIT license covers this repository's code, text and generated results. It doesn't cover the paper or the IGS products, which keep their own terms. The paper isn't redistributed here; numbers are quoted from it for comparison.
+The MIT license covers this repository's code, text and generated results. It doesn't cover the paper or the IGS file. The paper isn't redistributed here; numbers are quoted from it for comparison.
 
-IGS products: credit the International GNSS Service, and BKG for the mirror.
+The [IGS terms](https://igs.org/wp-content/uploads/2020/09/IGS-Data-and-Product-Disclaimer-and-Terms-of-Use-200805.pdf) (August 2020) make IGS data and products openly available for use without restriction and ask for attribution. They name no specific license. Credit the International GNSS Service and its contributing organizations, and BKG for the mirror:
+
+> Johnston, G., Riddell, A., Hausler, G. (2017). The International GNSS Service. In Teunissen, P. J. G. and Montenbruck, O. (Eds.), *Springer Handbook of Global Navigation Satellite Systems*, pp. 967–982. Springer. doi:10.1007/978-3-319-42928-1

@@ -20,8 +20,8 @@ import numpy as np
 from .frames import LocalFrame, elevation_azimuth
 from .orbits import Ephemeris, utc_to_gps_seconds
 
-DATA = Path(__file__).resolve().parents[2] / "data"
-DEFAULT_NAV = DATA / "ephemeris" / "BRDC00IGS_R_20262740000_01D_MN.rnx.gz"
+# IGS merged broadcast file for 2026-10-01, shipped with the package (credit: data/README.md)
+DEFAULT_NAV = Path(__file__).resolve().parent / "data" / "BRDC00IGS_R_20262740000_01D_MN.rnx.gz"
 
 _EPH_CACHE: dict[str, Ephemeris] = {}
 
@@ -115,6 +115,9 @@ class Geometry:
             svs = list(sc.sv_list)
         else:
             cand = [s for s in self.eph.svs(sc.systems) if self.eph.record_at(s, sc.t0_gps) is not None]
+            if not cand:
+                raise ValueError(f"the ephemeris has no {sc.systems} records near {sc.t0_utc} UTC; for another date "
+                                 "use scripts/fetch_data.py --date and Geometry(sc, load_ephemeris(path))")
             orb = self.eph.frozen(cand, sc.t0_gps)
             p = self.frame.ecef_to_enu(orb.ecef(sc.t0_gps)[0]) - self.g0
             el, _ = elevation_azimuth(p)

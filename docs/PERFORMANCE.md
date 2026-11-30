@@ -4,7 +4,7 @@ Wall-clock times recorded in the run logs, or measured once, on an Apple-silicon
 
 | Task | Time |
 |---|---|
-| Test suite (21 tests) | about 7 s |
+| Test suite (51 tests) | about 13 s |
 | Detector setup, 16 drones, 8 satellites, first call | about 0.25 s |
 | One demo update (analytic plus 300 Monte Carlo windows) | about 0.14 s |
 | `m4_montecarlo.py table4` | 97 s |

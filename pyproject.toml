@@ -41,5 +41,9 @@ Paper = "https://arxiv.org/abs/2611.26023"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+swarm_parallax = ["data/*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["paper: checks the paper's numbers on the bundled 2026-10-01 orbit file"]

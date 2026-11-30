@@ -15,7 +15,7 @@ Follow [docs/SETUP.md](../docs/SETUP.md), then run:
 .venv/bin/python -m pytest -q
 ```
 
-The tests need the ephemeris file (`python scripts/fetch_data.py --ephemeris-only`).
+Tests that check the maths run on synthetic skies. Mark a test `@pytest.mark.paper` if it depends on the paper's numbers and the bundled orbit file.
 
 ## Rules for results
 
