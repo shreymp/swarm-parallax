@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports, corrections, checks against the paper and extensions are welcome. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Bug reports, corrections, checks against the paper and extensions are welcome.
 
 ## Before you start
 
@@ -29,5 +29,3 @@ Tests that check the maths run on synthetic skies. Mark a test `@pytest.mark.pap
 ## Pull requests
 
 Keep each one focused. Describe the problem, the change, the checks you ran and what remains uncertain. Contributions are accepted under the [MIT license](../LICENSE).
-
-Report security problems as [SECURITY.md](SECURITY.md) describes.

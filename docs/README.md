@@ -12,4 +12,3 @@
 | [Results index](../results/README.md) | Which script produces which file |
 | [PLAN](../PLAN.md) | The original plan (historical) |
 | [CHANGELOG](../CHANGELOG.md) | Changes |
-| [llms.txt](llms.txt) | Short plain-text index |

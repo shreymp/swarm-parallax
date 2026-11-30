@@ -10,7 +10,6 @@
   <img src="https://img.shields.io/badge/python-3.12%2B-2a78d6?style=flat-square" alt="Python 3.12 or newer">
   <a href="https://arxiv.org/abs/2611.26023"><img src="https://img.shields.io/badge/arXiv-2611.26023-b31b1b?style=flat-square" alt="Original paper on arXiv"></a>
   <a href="docs/README.md"><img src="https://img.shields.io/badge/docs-read-2a78d6?style=flat-square" alt="Documentation"></a>
-  <a href="https://github.com/shreymp/swarm-parallax/stargazers"><img src="https://img.shields.io/github/stars/shreymp/swarm-parallax?style=flat-square&color=2a78d6" alt="GitHub stars"></a>
 </p>
 
 **swarm-parallax** is an independent reproduction of **Park & Yoo, "Detecting Formation-Preserving GNSS Spoofing of UAV Swarms through Transmitter Parallax in Pseudorange and Doppler"** ([arXiv 2611.26023](https://arxiv.org/abs/2611.26023), Nov 2026). It includes a simulator, the detector, the paper's baselines and attackers, and an interactive notebook.
@@ -228,7 +227,7 @@ tests/                gate checks (pytest)
 
 ## Documentation and references
 
-- [Documentation index](docs/README.md), [plain-text index](docs/llms.txt), [software citation](CITATION.cff) and [changelog](CHANGELOG.md).
+- [Documentation index](docs/README.md), [software citation](CITATION.cff) and [changelog](CHANGELOG.md).
 - [Setup](docs/SETUP.md): install, data, tests and every experiment.
 - [Methodology](docs/METHODOLOGY.md): attack, trace, measurements and test.
 - [Limitations](docs/LIMITATIONS.md): how to read the numbers, and what's unresolved.
@@ -245,7 +244,7 @@ tests/                gate checks (pytest)
 
 ## Contributing and development
 
-Corrections, independent checks and extensions are welcome. See [CONTRIBUTING](.github/CONTRIBUTING.md), the [Code of Conduct](.github/CODE_OF_CONDUCT.md), the [security policy](.github/SECURITY.md) and the [issue tracker](https://github.com/shreymp/swarm-parallax/issues).
+Corrections, independent checks and extensions are welcome. See [CONTRIBUTING](.github/CONTRIBUTING.md) and the [issue tracker](https://github.com/shreymp/swarm-parallax/issues).
 
 <details>
 <summary>Citation</summary>
