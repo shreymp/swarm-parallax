@@ -112,7 +112,7 @@ function change(patch) {
   clearTimeout(settle); settle = setTimeout(() => { wantFull = true; pump(); }, 300);
 }
 worker.onmessage = ({ data: m }) => {
-  if (m.type === "status") { $("status").textContent = m.text + " (the first visit downloads about 30 MB)"; return; }
+  if (m.type === "status") { $("status").textContent = m.text + " (the first visit downloads about 26 MB)"; return; }
   if (m.type === "ready") {
     for (const [id, list] of [["epoch", m.options.epochs], ["gnss", m.options.constellations]])
       for (const v of list) $(id).add(new Option(v, v));

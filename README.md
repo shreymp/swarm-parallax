@@ -80,7 +80,7 @@ No download is needed: the 1.3 MB orbit file is in the repo. See [Setup](docs/SE
 
 ### Option A: try it in your browser
 
-Open the **[browser demo](https://shreymp.github.io/swarm-parallax/)** and drag a transmitter. It runs the real Python detector on your machine through [Pyodide](https://pyodide.org). The first visit downloads roughly 30 MB. GPS + Galileo is slower than GPS alone.
+Open the **[browser demo](https://shreymp.github.io/swarm-parallax/)** and drag a transmitter. It runs the real Python detector on your machine through [Pyodide](https://pyodide.org). The first visit downloads about 26 MB. GPS + Galileo is slower than GPS alone.
 
 ### Option B: use the interactive notebook
 
