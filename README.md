@@ -248,14 +248,6 @@ tests/                gate checks (pytest)
 
 Corrections, independent checks and extensions are welcome. See [CONTRIBUTING](.github/CONTRIBUTING.md), the [Code of Conduct](.github/CODE_OF_CONDUCT.md), the [security policy](.github/SECURITY.md) and the [issue tracker](https://github.com/shreymp/swarm-parallax/issues).
 
-## Star history
-
-<p align="center">
-  <a href="https://www.star-history.com/#shreymp/swarm-parallax&Date">
-    <img alt="swarm-parallax star history" src="https://api.star-history.com/svg?repos=shreymp/swarm-parallax&type=Date" width="650">
-  </a>
-</p>
-
 <details>
 <summary>Citation</summary>
 
