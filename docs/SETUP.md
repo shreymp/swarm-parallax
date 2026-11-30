@@ -34,7 +34,7 @@ python3 -m venv .venv
 ## Tests
 
 ```bash
-.venv/bin/python -m pytest -q                  # everything, about 13 s
+.venv/bin/python -m pytest -q                  # everything, about 18 s
 .venv/bin/python -m pytest -q -m "not paper"   # maths, on synthetic skies
 .venv/bin/python -m pytest -q -m paper         # the paper's numbers, on the bundled orbit file
 ```

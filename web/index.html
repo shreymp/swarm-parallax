@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag the spoofer: swarm-parallax</title>
+<meta name="description" content="Move a GNSS spoofer and watch a drone swarm detect it by parallax. The real detector, running in your browser.">
+<link rel="icon" href="data:,">
+<style>
+:root { --bg:#f4f3ef; --card:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --muted:#75736c; --grid:#e1e0d9; --axis:#c3c2b7; --blue:#2a78d6; --orange:#eb6834; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1120px; margin:0 auto; padding:20px 16px 48px; }
+h1 { font-size:1.7rem; line-height:1.2; margin:0 0 6px; }
+h2 { font-size:1rem; margin:0; }
+p { margin:0; max-width:75ch; color:var(--ink2); }
+a { color:#1c5cab; }
+.card { background:var(--card); border:1px solid var(--grid); border-radius:10px; padding:14px; min-width:0; }
+.note { font-size:.84rem; color:var(--ink2); }
+#status { margin:14px 0; padding:10px 14px; border-radius:8px; background:#e8f0fb; color:#173f73; }
+#status.error { background:#fdeae3; color:#7a2a0c; }
+#status[hidden] { display:none; }
+.controls { display:flex; flex-wrap:wrap; gap:10px 18px; margin:14px 0; align-items:end; }
+label { display:grid; gap:3px; font-size:.84rem; color:var(--ink2); }
+select, button { font:inherit; padding:6px 8px; border:1px solid var(--axis); border-radius:6px; background:#fff; color:var(--ink); }
+input[type=range] { width:100%; }
+.read { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:12px; }
+.read b { display:block; font-size:1.55rem; line-height:1.2; font-variant-numeric:tabular-nums; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+@media (max-width:760px) { .grid { grid-template-columns:minmax(0,1fr); } }
+svg { display:block; width:100%; height:auto; touch-action:pan-y; }
+svg text { font:12px system-ui,sans-serif; fill:var(--ink2); }
+svg .drag { cursor:grab; touch-action:none; }
+svg .drag:active { cursor:grabbing; }
+.busy .read { opacity:.65; }
+details { margin-top:16px; }
+table { border-collapse:collapse; font-size:.84rem; } td,th { padding:2px 12px 2px 0; text-align:left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Drag the spoofer</h1>
+  <p>Eight or more fake satellites surround a 16-drone swarm. The closer they are, the more their curved wavefronts give them away. Drag an orange transmitter in or out and see whether the swarm notices. This is the Python detector from <a href="https://github.com/shreymp/swarm-parallax">swarm-parallax</a>, running in your browser. It simulates everything and transmits nothing.</p>
+  <div id="status" role="status">Starting…</div>
+  <div class="controls">
+    <label>Time (2026-10-01) <select id="epoch" disabled></select></label>
+    <label>Satellites <select id="gnss" disabled></select></label>
+    <label>Flight <select id="turn" disabled><option value="0">straight</option><option value="5">turn 5°/s</option><option value="10">turn 10°/s</option></select></label>
+    <label>Doppler <select id="sv" disabled><option value="0.05">ordinary, 0.05 m/s</option><option value="0.005">precise, 0.005 m/s</option></select></label>
+    <button id="reset" disabled>Reset</button>
+  </div>
+  <div class="read" aria-live="polite">
+    <div class="card"><span class="note">Transmitter distance</span><b id="rd">–</b></div>
+    <div class="card"><span class="note">Chance one 10 s window alarms</span><b id="rp">–</b><span class="note">formula; a lower bound</span></div>
+    <div class="card"><span class="note">In 300 simulated windows</span><b id="rm">–</b><span class="note">alarmed</span></div>
+    <div class="card"><span class="note">Evidence λ</span><b id="rl">–</b><span class="note">falls as 1/distance²</span></div>
+  </div>
+  <div class="grid">
+    <section class="card"><h2>Where the signals come from</h2>
+      <p class="note">Top view; distance on a log scale. Drag an orange dot, or use the slider.</p>
+      <svg id="sky" viewBox="0 0 420 400" role="img" aria-label="Map of satellites and spoofing transmitters around the swarm"></svg>
+      <label>Distance, 1 to 100 km <input id="d" type="range" min="0" max="2" step="0.01" value="0.7" disabled></label></section>
+    <section class="card"><h2>What each drone can't explain</h2>
+      <p class="note" id="bowlnote">Leftover pseudorange misfit at each drone.</p>
+      <svg id="bowl" viewBox="0 0 420 400" role="img" aria-label="Leftover misfit at each of the 16 drones"></svg></section>
+    <section class="card"><h2>The test's verdict</h2>
+      <p class="note">Right of the dashed line raises the alarm. A second test, on pseudoranges alone, can also raise it.</p>
+      <svg id="hist" viewBox="0 0 420 300" role="img" aria-label="Histogram of the test statistic in 300 simulated windows against the no-attack distribution"></svg></section>
+    <section class="card"><h2>Chance of catching it, by distance</h2>
+      <p class="note">For the settings above. Drag the dot to change the distance.</p>
+      <svg id="curve" viewBox="0 0 420 300" role="img" aria-label="Detection probability against transmitter distance"></svg></section>
+    <section class="card"><h2>Where the attack is aimed</h2>
+      <p class="note">The spoof is exact at the cross. Aiming at the swarm's centre is hardest to detect. Drag the cross.</p>
+      <svg id="pad" viewBox="0 0 420 400" role="img" aria-label="Attack reference point relative to the swarm centre"></svg></section>
+    <section class="card"><h2>What this does and doesn't show</h2>
+      <p class="note">Real GPS and Galileo orbits; everything else is simulated. Noise here is white, meaning it doesn't drift. With noise that drifts over seconds, straight flight misses most attacks at 5 km. Nothing has been tested on real drones. The paper is <a href="https://arxiv.org/abs/2611.26023">arXiv 2611.26023</a> (Park &amp; Yoo); see also the <a href="https://github.com/shreymp/swarm-parallax/blob/main/docs/LIMITATIONS.md">limitations</a>. Orbit data: International GNSS Service, via BKG.</p>
+      <details><summary class="note">Numbers as a table</summary><table id="table"></table></details></section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const START = { epoch: "15:00 UTC", gnss: "GPS (8 sats)", turn: 0, sv: 0.05, d: 5, east: 0, north: 0 };
+let S = { ...START }, last = null, fullData = null, ready = false;   // last: newest result; fullData: newest with simulated windows
+
+function el(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e); return e;
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pct = (p) => p > 0.995 ? (p >= 1 ? "100%" : ">99%") : p < 0.005 ? "<1%" : Math.round(p * 100) + "%";
+const km = (d) => (d < 10 ? d.toFixed(1) : d.toFixed(0)) + " km";
+
+/* ---------- worker: one job at a time; what you are dragging comes first ---------- */
+const worker = new Worker("worker.js");
+const NODES = 6;
+let busy = false, wantQuick = false, wantFull = false, settle, node = 0, curveData = null;
+const sceneKey = (p) => [p.epoch, p.gnss, p.turn, p.sv, p.east, p.north].join("|");
+function send(kind, k) { busy = true; worker.postMessage({ kind, k, params: { ...S } }); }
+function pump() {
+  if (!ready || busy) return;
+  if (wantQuick) { wantQuick = false; send("quick"); }
+  else if (wantFull) { wantFull = false; send("full"); }
+  else if (!curveData && !dragging.on) { if (node < NODES) send("node", node); else send("curve"); }
+  document.body.classList.toggle("busy", busy);
+}
+function change(patch) {
+  const before = sceneKey(S); Object.assign(S, patch);
+  if (sceneKey(S) !== before) { curveData = null; node = 0; }
+  wantQuick = true; wantFull = false; sync(); draw(); pump();
+  clearTimeout(settle); settle = setTimeout(() => { wantFull = true; pump(); }, 300);
+}
+worker.onmessage = ({ data: m }) => {
+  if (m.type === "status") { $("status").textContent = m.text + " (the first visit downloads about 30 MB)"; return; }
+  if (m.type === "ready") {
+    for (const [id, list] of [["epoch", m.options.epochs], ["gnss", m.options.constellations]])
+      for (const v of list) $(id).add(new Option(v, v));
+    ready = true; $("status").textContent = "Running the first simulation…";
+    for (const id of ["epoch", "gnss", "turn", "sv", "reset", "d"]) $(id).disabled = false;
+    sync(); wantQuick = wantFull = true; pump(); return;
+  }
+  busy = false;
+  if (m.type === "error") { wantQuick = wantFull = false; node = NODES; curveData = curveData || { km: [1, 100], pd: [NaN, NaN], lam: [NaN, NaN] }; $("status").hidden = false; $("status").className = "error"; $("status").textContent = "Something went wrong: " + m.text; }
+  else {
+    $("status").hidden = true; $("status").className = "";
+    const current = sceneKey(m.params) === sceneKey(S);
+    if (m.kind === "node") { if (current && m.k === node) node++; }
+    else if (m.kind === "curve") { if (current) curveData = m.data; }
+    else { last = { ...m.data, d: m.params.d, scene: sceneKey(m.params) }; if (m.kind === "full") fullData = last; }
+    draw();
+  }
+  pump();
+};
+worker.onerror = (e) => { $("status").className = "error"; $("status").textContent = "The demo could not start: " + (e.message || "worker failed to load"); };
+/* ---------- controls ---------- */
+function sync() { $("epoch").value = S.epoch; $("gnss").value = S.gnss; $("turn").value = S.turn; $("sv").value = S.sv; $("d").value = Math.log10(S.d); }
+for (const id of ["epoch", "gnss"]) $(id).onchange = (e) => change({ [id]: e.target.value });
+for (const id of ["turn", "sv"]) $(id).onchange = (e) => change({ [id]: +e.target.value });
+$("d").oninput = (e) => change({ d: 10 ** +e.target.value });
+$("reset").onclick = () => change({ ...START });
+
+function dragging(svg, move) {            // any .drag element inside starts a drag
+  svg.addEventListener("pointerdown", (e) => {
+    if (!ready || !e.target.closest(".drag")) return;
+    e.preventDefault(); svg.setPointerCapture(e.pointerId); dragging.on = true;
+    const go = (ev) => { const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(svg.getScreenCTM().inverse()); move(p.x, p.y); };
+    const stop = () => { dragging.on = false; pump(); svg.removeEventListener("pointermove", go); svg.removeEventListener("pointerup", stop); svg.removeEventListener("pointercancel", stop); };
+    svg.addEventListener("pointermove", go); svg.addEventListener("pointerup", stop); svg.addEventListener("pointercancel", stop);
+  });
+}
+
+/* ---------- drawing ---------- */
+const SKY = { cx: 210, cy: 200, r: (d) => 24 + 62 * Math.log10(d), sat: 182 };
+const CURVE = { x: (d) => 400 - 350 * Math.log10(d) / 2, y: (p) => 255 - 225 * p };
+const PAD = { s: 180 / 1500 };
+dragging($("sky"), (x, y) => change({ d: 10 ** clamp((Math.hypot(x - SKY.cx, y - SKY.cy) - 24) / 62, 0, 2) }));
+dragging($("curve"), (x) => change({ d: 10 ** clamp((400 - x) / 350 * 2, 0, 2) }));
+dragging($("pad"), (x, y) => change({ east: Math.round(clamp((x - 210) / PAD.s, -1500, 1500)), north: Math.round(clamp((200 - y) / PAD.s, -1500, 1500)) }));
+
+function sky() {
+  const g = $("sky"); g.textContent = "";
+  for (const d of [1, 10, 100]) { el(g, "circle", { cx: SKY.cx, cy: SKY.cy, r: SKY.r(d), fill: "none", stroke: "var(--grid)" }); el(g, "text", { x: SKY.cx + 4, y: SKY.cy + SKY.r(d) + (d === 1 ? 13 : -4), fill: "var(--muted)" }, d + " km"); }
+  el(g, "text", { x: SKY.cx, y: 12, "text-anchor": "middle" }, "N");
+  if (last) {
+    last.sat_az.forEach((a, i) => {
+      const sx = Math.sin(a), sy = -Math.cos(a);
+      el(g, "line", { x1: SKY.cx, y1: SKY.cy, x2: SKY.cx + sx * SKY.sat, y2: SKY.cy + sy * SKY.sat, stroke: "var(--grid)" });
+      const s = el(g, "rect", { x: -6, y: -6, width: 12, height: 12, fill: "var(--muted)", transform: `translate(${SKY.cx + sx * SKY.sat} ${SKY.cy + sy * SKY.sat}) rotate(45)` });
+      el(s, "title", {}, "real satellite " + last.svs[i] + ", about 20,000 km away");
+    });
+    for (const a of last.tx_az) {
+      const x = SKY.cx + Math.sin(a) * SKY.r(S.d), y = SKY.cy - Math.cos(a) * SKY.r(S.d);
+      el(g, "circle", { cx: x, cy: y, r: 8, fill: "var(--orange)", stroke: "var(--card)", "stroke-width": 2 });
+      el(g, "circle", { cx: x, cy: y, r: 18, fill: "transparent", class: "drag" });
+    }
+  }
+  el(g, "circle", { cx: SKY.cx, cy: SKY.cy, r: 7, fill: "var(--blue)" });
+  const key = [["var(--blue)", "swarm"], ["var(--orange)", "transmitter"], ["var(--muted)", "real satellite"]];
+  key.forEach(([c, t], i) => { el(g, "rect", { x: 7, y: 9 + 18 * i, width: 10, height: 10, rx: i < 2 ? 5 : 0, fill: c, transform: i < 2 ? "" : `rotate(45 12 ${14 + 18 * i})` }); el(g, "text", { x: 22, y: 18 + 18 * i }, t); });
+}
+function mix(t) {                       // blue – grey – pink, clipped at ±30 cm
+  const a = [42, 120, 214], m = [233, 232, 226], b = [232, 123, 164], c = t < 0 ? a : b, k = Math.min(1, Math.abs(t));
+  return `rgb(${m.map((v, i) => Math.round(v + (c[i] - v) * k)).join(",")})`;
+}
+function bowl() {
+  const g = $("bowl"); g.textContent = ""; if (!last) return;
+  g.style.opacity = isNow(last) ? 1 : 0.6;
+  last.q.forEach(([x, y], i) => {
+    const v = last.bowl[i], cx = 210 - y * 3.2, cy = 190 - x * 3.2;   // forward up, left on the left
+    const c = el(g, "circle", { cx, cy, r: 30, fill: mix(v / 30) });
+    el(c, "title", {}, v.toFixed(1) + " cm");
+    el(g, "text", { x: cx, y: cy + 5, "text-anchor": "middle", style: "fill:var(--ink);font-size:14px;pointer-events:none" }, Math.abs(v) < 0.5 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(0));
+  });
+  const peak = Math.max(...last.bowl.map(Math.abs));
+  $("bowlnote").textContent = `Misfit in cm at the window's start, for ${last.bowl_sat} (the satellite with the largest trace). Largest ${peak.toFixed(1)} cm; noise on one measurement is ${last.noise_cm.toFixed(0)} cm. Colour is clipped at ±30 cm.`;
+  el(g, "text", { x: 210, y: 392, "text-anchor": "middle" }, "swarm seen from above, flight direction up at the start");
+}
+function hist() {
+  const g = $("hist"); g.textContent = "";
+  const lo = Math.log(20), hi = Math.log(20000), X = (t) => 40 + 370 * (Math.log(t) - lo) / (hi - lo), H = 225, top = 0.5, Y = (v) => 255 - H * Math.min(1, v / top);
+  el(g, "line", { x1: 40, y1: 255, x2: 410, y2: 255, stroke: "var(--axis)" });
+  for (const t of [20, 100, 1000, 10000]) el(g, "text", { x: X(t), y: 272, "text-anchor": "middle" }, t.toLocaleString());
+  el(g, "text", { x: 225, y: 292, "text-anchor": "middle" }, "test statistic T, log scale");
+  const f = fullData; if (!isNow(f)) { el(g, "text", { x: 225, y: 140, "text-anchor": "middle" }, "simulating…"); return; }
+  f.hist.forEach((v, i) => { if (!v) return; const x = X(f.bins[i]), w = X(f.bins[i + 1]) - x; const b = el(g, "rect", { x: x + .5, y: Y(v), width: Math.max(1, w - 1), height: 255 - Y(v), fill: "var(--blue)" }); el(b, "title", {}, Math.round(v * 300) + " of 300 windows"); });
+  el(g, "path", { d: f.null.map((v, i) => `${i ? "L" : "M"}${X(f.bins[i])} ${Y(v)}L${X(f.bins[i + 1])} ${Y(v)}`).join(""), fill: "none", stroke: "var(--muted)", "stroke-width": 2 });
+  el(g, "line", { x1: X(f.thr), x2: X(f.thr), y1: 20, y2: 255, stroke: "var(--orange)", "stroke-width": 2, "stroke-dasharray": "5 4" });
+  el(g, "text", { x: X(f.thr) + 5, y: 30 }, "alarm");
+  [["var(--blue)", "under attack"], ["var(--muted)", "no attack (theory)"]].forEach(([c, t], i) => { el(g, "rect", { x: 268, y: 46 + 18 * i, width: 10, height: 10, fill: c }); el(g, "text", { x: 284, y: 55 + 18 * i }, t); });
+}
+function curve() {
+  const g = $("curve"); g.textContent = "";
+  for (const p of [0, .5, 1]) { el(g, "line", { x1: 50, x2: 400, y1: CURVE.y(p), y2: CURVE.y(p), stroke: "var(--grid)" }); el(g, "text", { x: 44, y: CURVE.y(p) + 4, "text-anchor": "end" }, p * 100 + "%"); }
+  for (const d of [100, 50, 20, 10, 5, 2, 1]) el(g, "text", { x: CURVE.x(d), y: 272, "text-anchor": "middle" }, d);
+  el(g, "text", { x: 225, y: 292, "text-anchor": "middle" }, "distance (km), closer to the right");
+  if (curveData && curveData.km.length > 2) el(g, "path", { d: curveData.pd.map((p, i) => `${i ? "L" : "M"}${CURVE.x(curveData.km[i])} ${CURVE.y(p)}`).join(""), fill: "none", stroke: "var(--blue)", "stroke-width": 2 });
+  else if (last) el(g, "text", { x: 225, y: 60, "text-anchor": "middle" }, `working out the curve… ${node}/${NODES}`);
+  const v = now();
+  if (v) { const x = CURVE.x(S.d), y = CURVE.y(v.pd); el(g, "circle", { cx: x, cy: y, r: 8, fill: "var(--orange)", stroke: "var(--card)", "stroke-width": 2 }); el(g, "circle", { cx: x, cy: y, r: 18, fill: "transparent", class: "drag" }); }
+}
+function pad() {
+  const g = $("pad"); g.textContent = "";
+  for (const r of [500, 1000, 1500]) { el(g, "circle", { cx: 210, cy: 200, r: r * PAD.s, fill: "none", stroke: "var(--grid)" }); el(g, "text", { x: 214, y: 200 + r * PAD.s - 4 }, r + " m"); }
+  el(g, "circle", { cx: 210, cy: 200, r: 6, fill: "var(--blue)" });
+  const x = 210 + S.east * PAD.s, y = 200 - S.north * PAD.s;
+  el(g, "path", { d: `M${x - 9} ${y - 9}L${x + 9} ${y + 9}M${x + 9} ${y - 9}L${x - 9} ${y + 9}`, stroke: "var(--orange)", "stroke-width": 4 });
+  el(g, "circle", { cx: x, cy: y, r: 20, fill: "transparent", class: "drag" });
+  el(g, "text", { x: 8, y: 16 }, `aim: ${S.east} m east, ${S.north} m north`);
+}
+const isNow = (x) => x && x.d === S.d && x.scene === sceneKey(S);
+function now() {                        // exact if available, otherwise read off the distance curve
+  if (isNow(last)) return last;
+  if (!curveData || curveData.km.length < 3) return last;
+  const t = Math.log10(S.d) / 2 * (curveData.km.length - 1), i = Math.min(Math.floor(t), curveData.km.length - 2), f = t - i;
+  const at = (a) => a[i] + (a[i + 1] - a[i]) * f;
+  return { pd: at(curveData.pd), lam: Math.exp(at(curveData.lam.map(Math.log))) };
+}
+function draw() {
+  $("rd").textContent = km(S.d);
+  if (last) {
+    const v = now();
+    $("rp").textContent = pct(v.pd);
+    $("rl").textContent = v.lam >= 10 ? Math.round(v.lam).toLocaleString() : v.lam.toFixed(2);
+    $("rm").textContent = isNow(fullData) ? Math.round(fullData.pd_mc * 300) : "…";
+    const rows = [["Distance", km(last.d)], ["Analytic P_D", last.pd.toFixed(3)], ["λ joint / pseudorange", last.lam.toFixed(2) + " / " + last.lam_c.toFixed(2)], ["Threshold, degrees of freedom", last.thr.toFixed(1) + ", " + last.dof], ["Satellites", last.svs.join(" ")], ["Misfit by drone (cm)", last.bowl.map((v) => v.toFixed(1)).join(" ")]];
+    $("table").textContent = ""; for (const r of rows) { const tr = $("table").insertRow(); r.forEach((c) => (tr.insertCell().textContent = c)); }
+  }
+  sky(); bowl(); hist(); curve(); pad();
+}
+draw();
+</script>
+</body>
+</html>

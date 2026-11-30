@@ -4,7 +4,7 @@ Wall-clock times recorded in the run logs, or measured once, on an Apple-silicon
 
 | Task | Time |
 |---|---|
-| Test suite (51 tests) | about 13 s |
+| Test suite (57 tests) | about 18 s |
 | Detector setup, 16 drones, 8 satellites, first call | about 0.25 s |
 | One demo update (analytic plus 300 Monte Carlo windows) | about 0.14 s |
 | `m4_montecarlo.py table4` | 97 s |
@@ -15,6 +15,10 @@ Wall-clock times recorded in the run logs, or measured once, on an Apple-silicon
 | `m6_adaptive.py` | 1201 s |
 
 Times for the other scripts were not recorded.
+
+## Browser demo
+
+Measured once in Chromium on the same Mac: about 0.34 s per update with 8 GPS satellites and 1.5 s with 17 GPS and Galileo satellites, plus 1.3 s and 4.7 s for 300 simulated windows.
 
 ## Why it is fast enough
 

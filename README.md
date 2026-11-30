@@ -16,6 +16,8 @@
 
 Everything here is simulation: Python and real broadcast orbits for GPS and Galileo, with no hardware and no transmission.
 
+<p align="center"><b><a href="https://shreymp.github.io/swarm-parallax/">▶ Drag the spoofer in your browser</a></b> (nothing to install)</p>
+
 <p align="center">
   <a href="#what-swarm-parallax-does">What it does</a> &middot;
   <a href="#quickstart">Install</a> &middot;
@@ -59,7 +61,7 @@ The attack leaves a clue. Real satellites are about 20,000 km away, so their sig
 | **Baselines** | The GNSS-WASP distance checks (B1, B1w, B1c) and per-drone RAIM (B2, B2w), on the same simulated data. |
 | **Analytic and Monte Carlo** | Closed-form detection probability and evasion distance, checked against simulated windows. |
 | **Correlated noise** | Gauss–Markov noise and a whitened version of the test. |
-| **Interactive demo** | A notebook where you move the spoofer and watch the test respond. |
+| **Interactive demo** | A [browser page](https://shreymp.github.io/swarm-parallax/) and a notebook where you move the spoofer and watch the test respond. |
 | **Reproducibility** | Seeded scripts, saved JSON, a bundled orbit file, tests on real and synthetic skies, and a log of every disagreement with the paper. |
 
 ## Quickstart
@@ -76,7 +78,11 @@ python3 -m venv .venv
 
 No download is needed: the 1.3 MB orbit file is in the repo. See [Setup](docs/SETUP.md) for uv and for every experiment.
 
-### Option A: use the interactive notebook
+### Option A: try it in your browser
+
+Open the **[browser demo](https://shreymp.github.io/swarm-parallax/)** and drag a transmitter. It runs the real Python detector on your machine through [Pyodide](https://pyodide.org). The first visit downloads roughly 30 MB. GPS + Galileo is slower than GPS alone.
+
+### Option B: use the interactive notebook
 
 ```bash
 .venv/bin/jupyter lab notebooks/02_demo_drag_the_spoofer.ipynb
@@ -84,7 +90,7 @@ No download is needed: the 1.3 MB orbit file is in the repo. See [Setup](docs/SE
 
 Run all cells, then change the distance, manoeuvre, Doppler precision, constellation or epoch, or click the map to move the attack's reference point.
 
-### Option B: use it from Python
+### Option C: use it from Python
 
 ```python
 from datetime import datetime
@@ -99,7 +105,7 @@ print(analytic(Detector(geom), geom, P1Source(geom, d=5000.0))["pd_comb"])   # a
 
 See the [Python interface](docs/API.md).
 
-### Option C: rerun an experiment
+### Option D: rerun an experiment
 
 ```bash
 .venv/bin/python experiments/m6_family.py
@@ -194,7 +200,7 @@ Agreement here means two implementations of one model agree. It is not evidence 
 
 ## Performance
 
-Simulating one scenario change in the demo took about 0.14 s, and the 51 tests about 13 s, on an Apple-silicon Mac. These are single timings. See [Performance](docs/PERFORMANCE.md).
+Simulating one scenario change in the demo took about 0.14 s, and the 57 tests about 18 s, on an Apple-silicon Mac. These are single timings. See [Performance](docs/PERFORMANCE.md).
 
 ## Key figures
 
@@ -222,7 +228,8 @@ experiments/          m2_null, m3_analytic, m3_nonlinear, m3_dstar_movingref, m4
 scripts/              fetch_data, make_video
 docs/                 guides, banner, demo GIF
 notebooks/            01_magnitude_check, 02_demo_drag_the_spoofer
-tests/                gate checks (pytest)
+tests/                maths on synthetic skies, the paper's numbers on the bundled orbits (pytest)
+web/                  the browser demo (Pyodide)
 ```
 
 ## Documentation and references
