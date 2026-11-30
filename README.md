@@ -18,6 +18,7 @@
 Everything here is simulation: Python and real broadcast orbits for GPS and Galileo, with no hardware and no transmission.
 
 <p align="center">
+  <a href="#what-swarm-parallax-does">What it does</a> &middot;
   <a href="#quickstart">Install</a> &middot;
   <a href="#how-it-works">How it works</a> &middot;
   <a href="#frequently-asked-questions">FAQ</a> &middot;
@@ -25,6 +26,23 @@ Everything here is simulation: Python and real broadcast orbits for GPS and Gali
   <a href="#the-attacker-strikes-back">Attackers</a> &middot;
   <a href="#documentation-and-references">Documentation</a>
 </p>
+
+## What swarm-parallax does
+
+Drones find their position from satellite signals such as GPS. An attacker can broadcast fake signals that make a drone believe it is somewhere else. This is called **spoofing**.
+
+One defence for a group of drones is to compare positions: if the distances between drones suddenly look wrong, something is off. A published attack called **GNSS-WASP** gets around that. It uses one transmitter for each satellite and shifts every drone's position by nearly the same amount, so the formation still looks right.
+
+The attack leaves a clue. Real satellites are about 20,000 km away, so their signals reach the swarm as almost flat waves. A transmitter a few kilometres away sends visibly curved ones, so drones in different places see slightly different arrival times. That effect is **parallax**, and the attacker can't remove it by adjusting delays, because each transmitter's delay is the same for every drone.
+
+**swarm-parallax simulates the attack and the defence, and measures how often the swarm notices.** For a chosen swarm, flight path, set of satellites and attacker, it:
+
+1. works out what each drone would measure, with simulated noise, clock errors and formation errors;
+2. runs the detector from the paper on those measurements, which decides between "normal" and "alarm";
+3. reports how likely an attack is to be caught, and how far away the attacker must be to have an even chance of escaping;
+4. compares the result with the paper, with simpler defences, and with attackers who know how the detector works.
+
+**The short answer**, for 16 drones spread over 90 m, 8 GPS satellites, 10-second windows and noise that doesn't drift: a transmitter 2 km away is caught every time at the two times of day tested. At 5 km in straight flight, the chance of catching it in one window was 15% at one time and 59% at the other, because the satellites overhead differ. A swarm that turned at 5° per second and measured Doppler precisely caught every simulated window at 5 km. Noise that drifts slowly is the main weakness: straight flight then misses most attacks at 5 km. None of this has been tested on real drones.
 
 <h3 align="center">Example: a spoofer moves from 100 km to 1 km</h3>
 
@@ -230,8 +248,6 @@ tests/                gate checks (pytest)
 
 Corrections, independent checks and extensions are welcome. See [CONTRIBUTING](.github/CONTRIBUTING.md), the [Code of Conduct](.github/CODE_OF_CONDUCT.md), the [security policy](.github/SECURITY.md) and the [issue tracker](https://github.com/shreymp/swarm-parallax/issues).
 
-Created by **Shrey Patel** ([@shreymp](https://github.com/shreymp)). Thanks to Minseok Park and Joon Soo Yoo for the paper, and to the IGS and BKG for the orbit data.
-
 ## Star history
 
 <p align="center">
@@ -262,3 +278,7 @@ Cite this repository with the Git commit you used ([CITATION.cff](CITATION.cff))
 ```
 
 </details>
+
+## Credits
+
+Created by **Shrey Patel** ([@shreymp](https://github.com/shreymp)) with AI-assisted development. Thanks to Minseok Park and Joon Soo Yoo for the paper, and to the IGS and BKG for the orbit data.
