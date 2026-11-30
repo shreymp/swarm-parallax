@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this reproduction, please cite it with the Git commit you used, and cite the original paper."
+title: "swarm-parallax: an independent reproduction of transmitter-parallax detection of drone-swarm GNSS spoofing"
+type: software
+authors:
+  - family-names: Patel
+    given-names: Shrey
+version: 0.1.0
+license: MIT
+repository-code: https://github.com/shreymp/swarm-parallax
+keywords: [gnss, gps-spoofing, spoofing-detection, drone-swarm, uav, parallax, doppler, reproduction]
+references:
+  - type: article
+    title: "Detecting Formation-Preserving GNSS Spoofing of UAV Swarms through Transmitter Parallax in Pseudorange and Doppler"
+    authors:
+      - family-names: Park
+        given-names: Minseok
+      - family-names: Yoo
+        given-names: Joon Soo
+    year: 2026
+    url: https://arxiv.org/abs/2611.26023
+    identifiers:
+      - type: other
+        value: "arXiv:2611.26023"

@@ -2,6 +2,8 @@
 
 An independent reproduction of Park & Yoo, *Detecting Formation-Preserving GNSS Spoofing of UAV Swarms through Transmitter Parallax in Pseudorange and Doppler* (arXiv 2611.26023v1, submitted 19 Nov 2026). Everything runs in simulation: Python and public orbit data, with no hardware and no RF transmission.
 
+> **Historical document.** This is the plan the work started from, kept as a record. Its file layout, environment notes and figures copied from the paper are superseded by `README.md`, `docs/` and `REPRODUCTION.md`.
+
 ---
 
 ## 1. What the paper claims, and where the original pitch was wrong

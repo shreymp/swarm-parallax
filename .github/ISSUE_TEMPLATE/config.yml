@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The paper
+    url: https://arxiv.org/abs/2611.26023
+    about: Questions about the original work belong with its authors.

@@ -1,26 +1,42 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "swarm-parallax"
 version = "0.1.0"
 description = "Independent reproduction of transmitter-parallax detection of formation-preserving GNSS spoofing of drone swarms (arXiv 2611.26023)"
+readme = "README.md"
 requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Shrey Patel" }]
+keywords = ["gnss", "gps-spoofing", "spoofing-detection", "drone-swarm", "uav", "parallax", "doppler", "reproduction"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 dependencies = [
     "numpy>=2.1",
     "scipy>=1.14",
     "matplotlib>=3.9",
-    "skyfield>=1.49",
-    "georinex>=1.16",
-    "pandas>=2.2",
-    "xarray>=2024.6",
-    "tqdm>=4.66",
 ]
 
 [project.optional-dependencies]
 demo = ["jupyterlab>=4.2", "ipywidgets>=8.1", "plotly>=5.24", "anywidget>=0.9", "nbformat>=5.10"]
 dev = ["pytest>=8.3"]
+video = ["imageio-ffmpeg==0.8.1"]
+
+[project.urls]
+Homepage = "https://github.com/shreymp/swarm-parallax"
+Documentation = "https://github.com/shreymp/swarm-parallax/tree/main/docs"
+Issues = "https://github.com/shreymp/swarm-parallax/issues"
+Paper = "https://arxiv.org/abs/2611.26023"
 
 [tool.setuptools.packages.find]
 where = ["src"]

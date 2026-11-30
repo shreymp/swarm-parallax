@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="swarm-parallax: catching a GNSS spoofer by its parallax">
+<rect width="1200" height="300" rx="14" fill="#0f1726"/><clipPath id="c"><rect width="1200" height="300" rx="14"/></clipPath><g clip-path="url(#c)">
+<circle cx="1160" cy="40" r="48" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.68"/>
+<circle cx="1160" cy="40" r="96" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.61"/>
+<circle cx="1160" cy="40" r="144" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.54"/>
+<circle cx="1160" cy="40" r="192" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.47"/>
+<circle cx="1160" cy="40" r="240" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.40"/>
+<circle cx="1160" cy="40" r="288" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.33"/>
+<circle cx="1160" cy="40" r="336" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.26"/>
+<circle cx="1160" cy="40" r="384" fill="none" stroke="#eb6834" stroke-width="2" opacity="0.19"/>
+<circle cx="1160" cy="40" r="9" fill="#eb6834"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M791 111L809 129M809 111L791 129"/></g><circle cx="800" cy="120" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M837 111L855 129M855 111L837 129"/></g><circle cx="846" cy="120" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M883 111L901 129M901 111L883 129"/></g><circle cx="892" cy="120" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M929 111L947 129M947 111L929 129"/></g><circle cx="938" cy="120" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M801 149L819 167M819 149L801 167"/></g><circle cx="810" cy="158" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M847 149L865 167M865 149L847 167"/></g><circle cx="856" cy="158" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M893 149L911 167M911 149L893 167"/></g><circle cx="902" cy="158" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M939 149L957 167M957 149L939 167"/></g><circle cx="948" cy="158" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M811 187L829 205M829 187L811 205"/></g><circle cx="820" cy="196" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M857 187L875 205M875 187L857 205"/></g><circle cx="866" cy="196" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M903 187L921 205M921 187L903 205"/></g><circle cx="912" cy="196" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M949 187L967 205M967 187L949 205"/></g><circle cx="958" cy="196" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M821 225L839 243M839 225L821 243"/></g><circle cx="830" cy="234" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M867 225L885 243M885 225L867 243"/></g><circle cx="876" cy="234" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M913 225L931 243M931 225L913 243"/></g><circle cx="922" cy="234" r="5" fill="#5b9df0"/>
+<g stroke="#8ab8f5" stroke-width="2"><path d="M959 225L977 243M977 225L959 243"/></g><circle cx="968" cy="234" r="5" fill="#5b9df0"/>
+<g font-family="Helvetica,Arial,sans-serif"><text x="60" y="140" font-size="62" font-weight="700" fill="#fff">swarm-parallax</text><text x="62" y="186" font-size="25" fill="#c5d0e0">Catching a GNSS spoofer by its parallax</text><text x="62" y="226" font-size="18" fill="#8fa0b8">An independent reproduction of arXiv 2611.26023</text></g></g></svg>

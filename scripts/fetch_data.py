@@ -4,7 +4,8 @@
     no-login IGS mirror;
   * the paper's PDF and LaTeX source from arXiv (for checking numbers; not redistributed).
 
-Downloads go into data/ in separate folders; nothing fetched is executed.
+Downloads go into data/ in separate folders; nothing fetched is executed. Only the ephemeris is needed
+to run the code: --ephemeris-only skips the paper.
 """
 
 import hashlib
@@ -30,7 +31,8 @@ def sha256(p: Path) -> str:
 
 
 def main():
-    for url, dest, digest in FILES:
+    ephemeris_only = "--ephemeris-only" in sys.argv[1:]
+    for url, dest, digest in FILES[:1] if ephemeris_only else FILES:
         if dest.exists() and sha256(dest) == digest:
             print("ok     ", dest.relative_to(ROOT))
             continue
@@ -43,6 +45,8 @@ def main():
             dest.unlink()
             sys.exit(f"SHA-256 mismatch for {dest.name}: {got}")
         print("ok     ", dest.relative_to(ROOT))
+    if ephemeris_only:
+        return
     # extract the LaTeX source safely (plain files only, no absolute paths or '..')
     tar = ROOT / "data/paper/src_tar/arXiv-2611.26023v1.tar.gz"
     out = ROOT / "data/paper/src"

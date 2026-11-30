@@ -1,0 +1,11 @@
+# swarm-parallax
+
+> MIT-licensed Python simulation that independently reproduces arXiv 2611.26023 (Park & Yoo): detecting formation-preserving GNSS spoofing of drone swarms from transmitter parallax. Simulation only; no hardware and no transmission.
+
+- [Overview](https://github.com/shreymp/swarm-parallax/blob/main/README.md)
+- [Full comparison with the paper](https://github.com/shreymp/swarm-parallax/blob/main/REPRODUCTION.md)
+- [Method](https://github.com/shreymp/swarm-parallax/blob/main/docs/METHODOLOGY.md)
+- [Limitations](https://github.com/shreymp/swarm-parallax/blob/main/docs/LIMITATIONS.md)
+- [Setup](https://github.com/shreymp/swarm-parallax/blob/main/docs/SETUP.md)
+- [How to cite](https://github.com/shreymp/swarm-parallax/blob/main/CITATION.cff)
+- [Original paper](https://arxiv.org/abs/2611.26023)
